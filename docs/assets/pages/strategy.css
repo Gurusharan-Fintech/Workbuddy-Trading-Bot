@@ -1,0 +1,13 @@
+/* Strategy page: diagram typography only.
+   Scoped to this page so shared chart sizes elsewhere stay untouched.
+   Box geometry, panel sizing, labels and logic are unchanged. */
+
+body[data-page="strategy"] {
+  --strategy-node-title: 17px;
+  --strategy-node-sub: 13px;
+  --strategy-edge-label: 14px;
+}
+
+body[data-page="strategy"] .strategy-chart .node-title { font-size: var(--strategy-node-title); }
+body[data-page="strategy"] .strategy-chart .node-sub { font-size: var(--strategy-node-sub); }
+body[data-page="strategy"] .strategy-chart .edge-label { font-size: var(--strategy-edge-label); }

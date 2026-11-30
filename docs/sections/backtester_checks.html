@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pages/backtester_checks.css">
+</head>
+<body data-page="backtester_checks">
+<aside class="rail"><a class="rail-brand" href="../index.html"><span>The Trading</span><strong>Desk</strong></a><nav class="rail-nav" aria-label="Dashboard sections"><a class="rail-link" href="../index.html"><span>Overview</span></a><a class="rail-link" href="strategy.html"><span>Strategy</span></a><a class="rail-link" href="asset_study.html"><span>Asset Study</span></a><a class="rail-link active" href="backtester_checks.html" aria-current="page"><span>Checks</span></a><a class="rail-link" href="backtest.html"><span>Backtest</span></a><a class="rail-link" href="live.html"><span>Live Bot</span></a><a class="rail-link" href="sleeves.html"><span>Sleeves</span></a><a class="rail-link" href="trades.html"><span>Trading Desk</span></a></nav><p class="rail-note">Paper account<br>Read-only</p></aside>
+<main class="page">
+
+<div class="page-head">
+  <div><h1>Checks</h1>
+  <p>The backtester is tested against a planted edge, random trades, and a rule that looks at future prices.</p></div>
+</div>
+<section class="section reveal" id="results">
+  <div class="section-title"><h2>Results</h2><p class="positive">PASS</p></div>
+  <div class="panel"><table class="sortable" id="check-table" data-table-label="Checks">
+  <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+  <tbody><tr><td>A known edge is found</td><td><span class="badge pass">pass</span></td><td class="note">58 round trips, 0.05% per side</td></tr><tr><td>planted edge guard</td><td><span class="badge pass">pass</span></td><td class="note">30 cut dates, no change expected</td></tr><tr><td>Random trading stays flat</td><td><span class="badge pass">pass</span></td><td class="note">58 round trips, 0.05% per side</td></tr><tr><td>pure noise guard</td><td><span class="badge pass">pass</span></td><td class="note">30 cut dates, no change expected</td></tr><tr><td>Future prices are rejected</td><td><span class="badge pass">pass</span></td><td class="note">look-ahead at 2022-09-28: {&#x27;target&#x27;: (&#x27;fake&#x27;, none), &#x27;size&#x27;: (1.0, none), &#x27;regime&#x27;: (&#x27;cheat&#x27;, none)}</td></tr><tr><td>The saved rule passes the guard</td><td><span class="badge pass">pass</span></td><td class="note">30 training dates, no change expected</td></tr></tbody></table></div>
+</section>
+<section class="section reveal" id="measurements">
+  <div class="panel measurements">
+  <h2>Measurements</h2>
+  <div class="metric-list">
+  <div class="metric-row"><strong>Known edge</strong><span>0.008991 average trade</span></div>
+  <div class="metric-row"><strong>Random trades</strong><span>-0.001314 average trade</span></div>
+  <div class="metric-row"><strong>Dates checked</strong><span>30</span></div>
+  </div>
+  </div>
+</section>
+
+</main>
+<script id="live-snapshot" type="application/json">{"ok":true,"generated_at":"2026-11-30T14:48:02.373055+00:00","market_open":true,"starting_balance":100000.0,"account":{"equity":98081.35,"cash":226.9,"buying_power":98308.25},"summary":{"realized_pnl":-68.88,"unrealized_pnl":-1861.45,"pnl_vs_start":-1918.65,"daily_change":-781.86,"daily_baseline_date":"2026-11-27","daily_baseline_equity":98863.21},"positions":[{"symbol":"GLD","qty":295,"avg_entry_price":337.98,"bid":331.67,"last":0.0,"price":331.67,"unrealized_pnl":-1861.45}],"open_orders":[],"trades":[{"id":"lv-c84b7b43f12125ace0c0c536","client_order_id":"lv-c84b7b43f12125ace0c0c536","date":"2026-11-20","ticker":"GLD","side":"buy","shares":309,"price":null,"source":"bot signal","status":"Queued for next open","type":"buy at the next open","realized_pnl":null},{"id":"8ce7bb19-3317-4210-a2b2-5e8797a90aa9","client_order_id":"lv-c84b7b43f12125ace0c0c536","date":"2026-11-23","ticker":"GLD","side":"buy","shares":309,"price":337.98,"source":"broker fill","status":"filled","type":"buy at the next open","broker_type":"market","realized_pnl":null},{"id":"lv-9219fe0ff533fca57b1e2fca","client_order_id":"lv-9219fe0ff533fca57b1e2fca","date":"2026-11-25","ticker":"GLD","side":"sell","shares":14,"price":null,"source":"bot signal","status":"Queued for next open","type":"buy at the next open","realized_pnl":null},{"id":"1de4d663-4467-40e0-85a3-18f3a4f1d7d1","client_order_id":"lv-9219fe0ff533fca57b1e2fca","date":"2026-11-27","ticker":"GLD","side":"sell","shares":14,"price":333.06,"source":"broker fill","status":"filled","type":"buy at the next open","broker_type":"market","realized_pnl":-68.88}],"daily_pnl":[{"date":"2026-11-27","pnl":-68.88}],"portfolio_history":[{"date":"2026-11-18","value":100000.0},{"date":"2026-11-19","value":100000.0},{"date":"2026-11-20","value":100000.0},{"date":"2026-11-23","value":98467.35},{"date":"2026-11-24","value":96128.22},{"date":"2026-11-25","value":96746.22},{"date":"2026-11-27","value":98874.9},{"date":"2026-11-30","value":98081.35}],"tracked_positions":[{"ticker":"GLD","qty":295}],"warnings":[],"error":null}</script>
+<script src="../assets/dashboard.js" defer></script>
+</body>
+</html>

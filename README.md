@@ -4,12 +4,18 @@ Public repository: https://github.com/Gurusharan-Fintech/Workbuddy-Trading-Bot
 
 Live read-only paper dashboard: https://gurusharan-fintech.github.io/Workbuddy-Trading-Bot/
 
-The public dashboard is built from `docs/index.html`. A scheduled GitHub Action
-writes `docs/live_data.json` from the Alpaca paper account every 15 minutes.
-The browser never receives broker credentials and cannot place or change an
-order. Add `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` as GitHub Actions Secrets,
-then run the **Update public paper account snapshot** workflow once to start
-the public feed.
+The public dashboard is the full read-only dashboard, built from
+`docs/index.html` and `docs/sections/`. It has the same eight pages as the local
+dashboard: Overview, Strategy, Asset Study, Checks, Backtest, Live Bot, Sleeves,
+and Trading Desk. A scheduled GitHub Action writes `docs/live_data.json` from
+the Alpaca paper account every 15 minutes. The browser receives only that
+sanitized snapshot. It never receives broker credentials and contains no form,
+broker write endpoint, order placement path, or order cancellation path.
+
+Add `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` as GitHub Actions Secrets, then run
+the **Update public paper account snapshot** workflow once to start the public
+feed. Until the secrets are configured, the dashboard shows the last sanitized
+snapshot committed to the repository.
 
 This project builds a QQQ/GLD core strategy with dip-buy sleeves, tests it once
 on a locked out-of-sample window, and runs it against an Alpaca paper account.

@@ -1,0 +1,135 @@
+/* Trading Desk layout. Scoped to this page so no other dashboard is affected. */
+
+/* The three KPI figures sit at the centre of their glass panes. */
+body[data-page="trades"] .glass.kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+body[data-page="trades"] .glass.kpi .label {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+}
+
+/* Both rows share a wide table column and a narrow figures column. */
+body[data-page="trades"] .panel-grid.desk-top,
+body[data-page="trades"] .panel-grid.desk-bottom {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 0;
+}
+
+/* Pull the second row up under the first. */
+body[data-page="trades"] .panel-grid.desk-top { margin-bottom: 10px; }
+
+/* Tighter headings and pane padding on all four cards. */
+body[data-page="trades"] .panel-grid .section-title { margin-bottom: 12px; }
+body[data-page="trades"] .panel-grid h2 { font-size: 22px; }
+body[data-page="trades"] .panel-grid .glass.panel { padding: 18px 16px; }
+
+/* Tables fit the pane: fixed layout, small type, wrapped text, no inner scroll. */
+body[data-page="trades"] .panel-grid .table-wrap { overflow-x: visible; }
+
+body[data-page="trades"] .panel-grid table {
+  table-layout: fixed;
+  font-size: 11px;
+}
+
+body[data-page="trades"] .panel-grid th,
+body[data-page="trades"] .panel-grid td {
+  padding: 6px 5px;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+body[data-page="trades"] .panel-grid thead th {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+/* Keep the CSV controls present but smaller. */
+body[data-page="trades"] .panel-grid .table-tools { margin-bottom: 6px; }
+body[data-page="trades"] .panel-grid .csv-button {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+/* Open positions: six columns sized to the pane. */
+body[data-page="trades"] #positions table th:nth-child(1) { width: 14%; }
+body[data-page="trades"] #positions table th:nth-child(2) { width: 16%; }
+body[data-page="trades"] #positions table th:nth-child(3) { width: 15%; }
+body[data-page="trades"] #positions table th:nth-child(4) { width: 13%; }
+body[data-page="trades"] #positions table th:nth-child(5) { width: 13%; }
+body[data-page="trades"] #positions table th:nth-child(6) { width: 29%; }
+
+/* Every trade: seven columns sized to the pane, with status allowed to wrap. */
+body[data-page="trades"] #every-trade-table th:nth-child(1) { width: 17%; }
+body[data-page="trades"] #every-trade-table th:nth-child(2) { width: 10%; }
+body[data-page="trades"] #every-trade-table th:nth-child(3) { width: 10%; }
+body[data-page="trades"] #every-trade-table th:nth-child(4) { width: 12%; }
+body[data-page="trades"] #every-trade-table th:nth-child(5) { width: 12%; }
+body[data-page="trades"] #every-trade-table th:nth-child(6) { width: 21%; }
+body[data-page="trades"] #every-trade-table th:nth-child(7) { width: 18%; }
+
+/* Daily realized P&L: two columns sized to the pane. */
+body[data-page="trades"] #daily-pnl-table th:nth-child(1) { width: 45%; }
+body[data-page="trades"] #daily-pnl-table th:nth-child(2) { width: 55%; }
+
+/* Every trade: centre shares, price and status; pull realized P&L back left. */
+body[data-page="trades"] #every-trade-table th:nth-child(4),
+body[data-page="trades"] #every-trade-table td:nth-child(4),
+body[data-page="trades"] #every-trade-table th:nth-child(5),
+body[data-page="trades"] #every-trade-table td:nth-child(5),
+body[data-page="trades"] #every-trade-table th:nth-child(6),
+body[data-page="trades"] #every-trade-table td:nth-child(6) {
+  text-align: center;
+}
+
+body[data-page="trades"] #every-trade-table th:nth-child(7),
+body[data-page="trades"] #every-trade-table td:nth-child(7) {
+  text-align: left;
+}
+
+/* Open positions follows the same alignment. */
+body[data-page="trades"] #positions table th:nth-child(2),
+body[data-page="trades"] #positions table td:nth-child(2),
+body[data-page="trades"] #positions table th:nth-child(3),
+body[data-page="trades"] #positions table td:nth-child(3),
+body[data-page="trades"] #positions table th:nth-child(4),
+body[data-page="trades"] #positions table td:nth-child(4),
+body[data-page="trades"] #positions table th:nth-child(5),
+body[data-page="trades"] #positions table td:nth-child(5) {
+  text-align: center;
+}
+
+body[data-page="trades"] #positions table th:nth-child(6),
+body[data-page="trades"] #positions table td:nth-child(6) {
+  text-align: left;
+}
+
+/* Compact account figures so row one stays level with Open positions. */
+body[data-page="trades"] #account-figures .metric-row {
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+body[data-page="trades"] #account-figures .metric-row strong { font-size: 11px; }
+
+/* Keep both rows usable on narrow screens. */
+@media (max-width: 700px) {
+  body[data-page="trades"] .panel-grid.desk-top,
+  body[data-page="trades"] .panel-grid.desk-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
