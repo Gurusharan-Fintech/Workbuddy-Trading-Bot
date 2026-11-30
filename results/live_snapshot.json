@@ -1,0 +1,135 @@
+{
+  "ok": true,
+  "generated_at": "2026-11-30T14:24:52.625358+00:00",
+  "market_open": false,
+  "starting_balance": 100000.0,
+  "account": {
+    "equity": 97842.4,
+    "cash": 226.9,
+    "buying_power": 98069.3
+  },
+  "summary": {
+    "realized_pnl": -68.88,
+    "unrealized_pnl": -5091.7,
+    "pnl_vs_start": -2157.6,
+    "daily_change": -1020.81,
+    "daily_baseline_date": "2026-11-27",
+    "daily_baseline_equity": 98863.21
+  },
+  "positions": [
+    {
+      "symbol": "GLD",
+      "qty": 295,
+      "avg_entry_price": 337.98,
+      "bid": 320.72,
+      "last": 0.0,
+      "price": 320.72,
+      "unrealized_pnl": -5091.7
+    }
+  ],
+  "open_orders": [],
+  "trades": [
+    {
+      "id": "lv-c84b7b43f12125ace0c0c536",
+      "client_order_id": "lv-c84b7b43f12125ace0c0c536",
+      "date": "2026-11-20",
+      "ticker": "GLD",
+      "side": "buy",
+      "shares": 309,
+      "price": null,
+      "source": "bot_log",
+      "status": "queued_for_next_open",
+      "type": "market_on_open",
+      "realized_pnl": null
+    },
+    {
+      "id": "8ce7bb19-3317-4210-a2b2-5e8797a90aa9",
+      "client_order_id": "lv-c84b7b43f12125ace0c0c536",
+      "date": "2026-11-23",
+      "ticker": "GLD",
+      "side": "buy",
+      "shares": 309,
+      "price": 337.98,
+      "source": "alpaca_fill",
+      "status": "filled",
+      "type": "market_on_open",
+      "broker_type": "market",
+      "realized_pnl": null
+    },
+    {
+      "id": "lv-9219fe0ff533fca57b1e2fca",
+      "client_order_id": "lv-9219fe0ff533fca57b1e2fca",
+      "date": "2026-11-25",
+      "ticker": "GLD",
+      "side": "sell",
+      "shares": 14,
+      "price": null,
+      "source": "bot_log",
+      "status": "queued_for_next_open",
+      "type": "market_on_open",
+      "realized_pnl": null
+    },
+    {
+      "id": "1de4d663-4467-40e0-85a3-18f3a4f1d7d1",
+      "client_order_id": "lv-9219fe0ff533fca57b1e2fca",
+      "date": "2026-11-27",
+      "ticker": "GLD",
+      "side": "sell",
+      "shares": 14,
+      "price": 333.06,
+      "source": "alpaca_fill",
+      "status": "filled",
+      "type": "market_on_open",
+      "broker_type": "market",
+      "realized_pnl": -68.88
+    }
+  ],
+  "daily_pnl": [
+    {
+      "date": "2026-11-27",
+      "pnl": -68.88
+    }
+  ],
+  "portfolio_history": [
+    {
+      "date": "2026-11-18",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-11-19",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-11-20",
+      "value": 100000.0
+    },
+    {
+      "date": "2026-11-23",
+      "value": 98467.35
+    },
+    {
+      "date": "2026-11-24",
+      "value": 96128.22
+    },
+    {
+      "date": "2026-11-25",
+      "value": 96746.22
+    },
+    {
+      "date": "2026-11-27",
+      "value": 98874.9
+    },
+    {
+      "date": "2026-11-30",
+      "value": 97842.4
+    }
+  ],
+  "tracked_positions": [
+    {
+      "ticker": "GLD",
+      "qty": 295
+    }
+  ],
+  "warnings": [],
+  "error": null
+}

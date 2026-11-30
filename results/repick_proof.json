@@ -1,0 +1,29 @@
+{
+  "as_of": "2024-03-31",
+  "as_of_used": "2024-03-31",
+  "full_data_lineup": [
+    {
+      "idea": "breakout",
+      "ticker": "XLB",
+      "rank": 0.031736,
+      "check_return": 4.5e-05,
+      "check_max_drawdown": -0.001419,
+      "pick_return": 0.002602,
+      "pick_trades": 6,
+      "pick_profit_factor": 2.6083
+    }
+  ],
+  "cut_data_lineup": [
+    {
+      "idea": "breakout",
+      "ticker": "XLB",
+      "rank": 0.031736,
+      "check_return": 4.5e-05,
+      "check_max_drawdown": -0.001419,
+      "pick_return": 0.002602,
+      "pick_trades": 6,
+      "pick_profit_factor": 2.6083
+    }
+  ],
+  "match": true
+}

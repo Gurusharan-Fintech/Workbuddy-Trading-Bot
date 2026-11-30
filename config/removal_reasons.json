@@ -1,0 +1,10 @@
+{
+  "human_change_only": true,
+  "note": "Only a human may edit this file. The bot reads it but never writes it.",
+  "reasons": [
+    "crossed kill line",
+    "not re-picked",
+    "trading more than twice / less than half as often as in testing after at least 3 months live"
+  ],
+  "entries": []
+}

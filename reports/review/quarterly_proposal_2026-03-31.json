@@ -1,0 +1,15 @@
+{
+  "status": "done",
+  "quarter_end": "2026-03-31",
+  "live": [
+    "USO",
+    "QQQ"
+  ],
+  "picks": [],
+  "proposals": [],
+  "telegram": {
+    "sent": false,
+    "dry": true,
+    "message": "QUARTERLY REVIEW PROPOSAL\nPeriod: quarter ending 2026-03-31\nPROPOSAL ONLY: live USO, QQQ; repick none"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "source": "results/sleeve_locked.json and results/locked_test.json",
+  "sleeves": {
+    "USO": {
+      "idea": "dip_buy",
+      "tested_max_drawdown": -0.010262,
+      "kill_line": -0.020524,
+      "tested_trades": 22
+    },
+    "QQQ": {
+      "idea": "dip_buy",
+      "tested_max_drawdown": -0.00657,
+      "kill_line": -0.01314,
+      "tested_trades": 26
+    },
+    "XLK": {
+      "idea": "dip_buy",
+      "tested_max_drawdown": -0.006302,
+      "kill_line": -0.012604,
+      "tested_trades": 21
+    }
+  },
+  "core": {
+    "source": "results/locked_test.json",
+    "worst_tested_drawdown": -0.189879,
+    "alert_line": -0.2848185,
+    "human_change_only": true
+  },
+  "statuses": {
+    "keep": "drawdown inside half the kill line and live trades at least 5",
+    "watch": "drawdown past half the kill line or fewer than 5 live trades",
+    "review": "human review requested after 3 months live or trade-rate drift",
+    "out": "sleeve disabled by kill line or a human removal reason"
+  },
+  "trade_rate": {
+    "minimum_live_days": 63,
+    "low_multiple": 0.5,
+    "high_multiple": 2.0
+  },
+  "removal_reasons_file": "config/removal_reasons.json",
+  "change_log_file": "config/lifecycle_change_log.json",
+  "human_change_only": [
+    "config/removal_reasons.json",
+    "config/account.json core block"
+  ]
+}

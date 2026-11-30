@@ -1,0 +1,10 @@
+check,metric,value,pass_lower,pass_upper,status,note
+planted_edge,mean_trade_net,0.008991,0.006,0.012,PASS,"58 round trips, 0.05% per side"
+planted_edge,trade_count,58,20,,PASS,minimum round trips
+planted_edge_guard,signals_changed,0,0,0,PASS,"30 cut dates, no change expected"
+pure_noise,mean_trade_net,-0.001314,-0.005,0.005,PASS,"58 round trips, 0.05% per side"
+pure_noise,trade_count,58,20,,PASS,minimum round trips
+pure_noise_guard,signals_changed,0,0,0,PASS,"30 cut dates, no change expected"
+cheating_signal,guard_aborted,True,True,True,PASS,"look-ahead at 2022-09-28: {'target': ('FAKE', None), 'size': (1.0, None), 'regime': ('cheat', None)}"
+real_trend_switch,guard_aborted,False,False,False,PASS,"30 training dates, no change expected"
+real_trend_switch,dates_checked,30,30,30,PASS,SPY 200-day regime

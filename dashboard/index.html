@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages/index.css">
+</head>
+<body data-page="index">
+<aside class="rail"><a class="rail-brand" href="index.html"><span>The Trading</span><strong>Desk</strong></a><nav class="rail-nav" aria-label="Dashboard sections"><a class="rail-link active" href="index.html" aria-current="page"><span>Overview</span></a><a class="rail-link" href="sections/strategy.html"><span>Strategy</span></a><a class="rail-link" href="sections/asset_study.html"><span>Asset Study</span></a><a class="rail-link" href="sections/backtester_checks.html"><span>Checks</span></a><a class="rail-link" href="sections/backtest.html"><span>Backtest</span></a><a class="rail-link" href="sections/live.html"><span>Live Bot</span></a><a class="rail-link" href="sections/sleeves.html"><span>Sleeves</span></a><a class="rail-link" href="sections/trades.html"><span>Trading Desk</span></a></nav><p class="rail-note">Paper account<br>Read-only</p></aside>
+<main class="page">
+
+<div class="hero">
+  <div class="hero-texture"></div>
+  <h1>Overview</h1>
+  <p class="lead">A paper account testing a rules-based exchange-traded fund strategy.</p>
+  <div class="kpi-grid">
+    <div class="glass kpi"><div class="label">Starting balance</div>
+      <div class="figure">$100,000.00</div></div>
+    <div class="glass kpi"><div class="label">Current account balance</div>
+      <div class="figure" data-live="equity">$97,842.40</div></div>
+    <div class="glass kpi"><div class="label">Profit or loss</div>
+      <div class="figure negative" data-live="pnl">$-2,157.60</div></div>
+  </div>
+</div>
+
+<section class="section reveal" id="portfolio">
+  <div class="section-title">
+    <h2>Portfolio</h2>
+    <div class="range-buttons" data-portfolio-range-buttons="portfolio-chart">
+      <button type="button" class="range-button" data-portfolio-range="1d">1D</button>
+      <button type="button" class="range-button" data-portfolio-range="1m">1M</button>
+      <button type="button" class="range-button" data-portfolio-range="1y">1Y</button>
+      <button type="button" class="range-button active" data-portfolio-range="all">All</button>
+    </div>
+  </div>
+  <div class="glass portfolio-panel"><svg id="portfolio-chart" class="chart" data-time-series data-width="900" data-height="300" data-left="72" data-right="18" data-top="18" data-bottom="56" data-lo="93244.3734" data-hi="103000.0" data-value-format="balance" viewBox="0 0 900 300" role="img" aria-label="Portfolio value from inception to today"><g class="portfolio-static"><line class="grid" x1="72" y1="244.0" x2="882" y2="244.0"/><text class="axis" x="64" y="247.0" text-anchor="end">$93k</text><line class="grid" x1="72" y1="187.5" x2="882" y2="187.5"/><text class="axis" x="64" y="190.5" text-anchor="end">$96k</text><line class="grid" x1="72" y1="131.0" x2="882" y2="131.0"/><text class="axis" x="64" y="134.0" text-anchor="end">$98k</text><line class="grid" x1="72" y1="74.5" x2="882" y2="74.5"/><text class="axis" x="64" y="77.5" text-anchor="end">$101k</text><line class="grid" x1="72" y1="18.0" x2="882" y2="18.0"/><text class="axis" x="64" y="21.0" text-anchor="end">$103k</text><line class="baseline" x1="72" y1="87.5" x2="882" y2="87.5"/><polygon class="area" points="72,244 72.0,87.5 187.7,87.5 303.4,87.5 419.1,123.0 534.9,177.2 650.6,162.9 766.3,113.6 882.0,137.5 882.0,244"/><polyline class="line draw" data-series-line="account" data-window="all" points="72.0,87.5 187.7,87.5 303.4,87.5 419.1,123.0 534.9,177.2 650.6,162.9 766.3,113.6 882.0,137.5"/><text class="axis" x="72.0" y="284" text-anchor="start">2026-11-18</text><text class="axis" x="187.7" y="284" text-anchor="middle">2026-11-19</text><text class="axis" x="419.1" y="284" text-anchor="middle">2026-11-23</text><text class="axis" x="534.9" y="284" text-anchor="middle">2026-11-24</text><text class="axis" x="766.3" y="284" text-anchor="middle">2026-11-27</text><text class="axis" x="882.0" y="284" text-anchor="end">2026-11-30</text><circle class="point" cx="72.0" cy="87.5" r="4" data-tip="2026-11-18: $100,000.00"/><circle class="point" cx="882.0" cy="137.5" r="4" data-tip="2026-11-30: $97,842.40"/></g></svg><script type="application/json" data-chart-data="portfolio-chart">{"labels":["2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30"],"series":[{"name":"account","window":"all","values":[100000.0,100000.0,100000.0,98467.35,96128.22,96746.22,98874.9,97842.4]}]}</script></div>
+  <div class="status-strip">
+    <span class="status-label">Defensive Regime</span>
+    <span class="status-label">97% exposure</span>
+    <span class="status-label">one position</span>
+    <span class="status-label">Last trading run 27 November</span>
+  </div>
+</section>
+
+</main>
+<script id="live-snapshot" type="application/json">{"ok":true,"generated_at":"2026-11-30T14:24:52.625358+00:00","market_open":false,"starting_balance":100000.0,"account":{"equity":97842.4,"cash":226.9,"buying_power":98069.3},"summary":{"realized_pnl":-68.88,"unrealized_pnl":-5091.7,"pnl_vs_start":-2157.6,"daily_change":-1020.81,"daily_baseline_date":"2026-11-27","daily_baseline_equity":98863.21},"positions":[{"symbol":"GLD","qty":295,"avg_entry_price":337.98,"bid":320.72,"last":0.0,"price":320.72,"unrealized_pnl":-5091.7}],"open_orders":[],"trades":[{"id":"lv-c84b7b43f12125ace0c0c536","client_order_id":"lv-c84b7b43f12125ace0c0c536","date":"2026-11-20","ticker":"GLD","side":"buy","shares":309,"price":null,"source":"bot signal","status":"Queued for next open","type":"buy at the next open","realized_pnl":null},{"id":"8ce7bb19-3317-4210-a2b2-5e8797a90aa9","client_order_id":"lv-c84b7b43f12125ace0c0c536","date":"2026-11-23","ticker":"GLD","side":"buy","shares":309,"price":337.98,"source":"broker fill","status":"filled","type":"buy at the next open","broker_type":"market","realized_pnl":null},{"id":"lv-9219fe0ff533fca57b1e2fca","client_order_id":"lv-9219fe0ff533fca57b1e2fca","date":"2026-11-25","ticker":"GLD","side":"sell","shares":14,"price":null,"source":"bot signal","status":"Queued for next open","type":"buy at the next open","realized_pnl":null},{"id":"1de4d663-4467-40e0-85a3-18f3a4f1d7d1","client_order_id":"lv-9219fe0ff533fca57b1e2fca","date":"2026-11-27","ticker":"GLD","side":"sell","shares":14,"price":333.06,"source":"broker fill","status":"filled","type":"buy at the next open","broker_type":"market","realized_pnl":-68.88}],"daily_pnl":[{"date":"2026-11-27","pnl":-68.88}],"portfolio_history":[{"date":"2026-11-18","value":100000.0},{"date":"2026-11-19","value":100000.0},{"date":"2026-11-20","value":100000.0},{"date":"2026-11-23","value":98467.35},{"date":"2026-11-24","value":96128.22},{"date":"2026-11-25","value":96746.22},{"date":"2026-11-27","value":98874.9},{"date":"2026-11-30","value":97842.4}],"tracked_positions":[{"ticker":"GLD","qty":295}],"warnings":[],"error":null}</script>
+<script src="assets/dashboard.js" defer></script>
+</body>
+</html>

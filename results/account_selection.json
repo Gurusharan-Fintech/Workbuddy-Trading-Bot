@@ -1,0 +1,189 @@
+{
+  "selection_window": {
+    "start": "2022-01-03",
+    "end": "2024-12-31"
+  },
+  "starting_core": "QQQ/GLD 200-day switch at 100% invested",
+  "rules": {
+    "max_sleeves": 3,
+    "one_sleeve_per_ticker": true,
+    "correlation_limit": 0.6,
+    "sleeve_size": 0.2,
+    "margin_allowed": true
+  },
+  "steps": [
+    {
+      "step": 0,
+      "action": "core only",
+      "metrics": {
+        "final_equity": 146802.5,
+        "total_return": 0.468025,
+        "max_drawdown": -0.303301,
+        "return_per_drawdown": 1.5431,
+        "trades": 34,
+        "profit_factor": 1.7066
+      },
+      "candidates": []
+    },
+    {
+      "step": 1,
+      "action": "add dip_buy USO",
+      "metrics": {
+        "final_equity": 150561.45,
+        "total_return": 0.505615,
+        "max_drawdown": -0.280605,
+        "return_per_drawdown": 1.8019,
+        "trades": 62,
+        "profit_factor": 1.7154
+      },
+      "candidates": [
+        {
+          "idea": "dip_buy",
+          "ticker": "QQQ",
+          "metrics": {
+            "final_equity": 148848.87,
+            "total_return": 0.488489,
+            "max_drawdown": -0.302966,
+            "return_per_drawdown": 1.6124,
+            "trades": 73,
+            "profit_factor": 1.7657
+          },
+          "improvement": 0.0693
+        },
+        {
+          "idea": "dip_buy",
+          "ticker": "XLK",
+          "metrics": {
+            "final_equity": 147453.32,
+            "total_return": 0.474533,
+            "max_drawdown": -0.303527,
+            "return_per_drawdown": 1.5634,
+            "trades": 78,
+            "profit_factor": 1.6143
+          },
+          "improvement": 0.0203
+        },
+        {
+          "idea": "dip_buy",
+          "ticker": "USO",
+          "metrics": {
+            "final_equity": 150561.45,
+            "total_return": 0.505615,
+            "max_drawdown": -0.280605,
+            "return_per_drawdown": 1.8019,
+            "trades": 62,
+            "profit_factor": 1.7154
+          },
+          "improvement": 0.2588
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "step": 2,
+      "action": "add dip_buy QQQ",
+      "metrics": {
+        "final_equity": 152660.63,
+        "total_return": 0.526606,
+        "max_drawdown": -0.280259,
+        "return_per_drawdown": 1.879,
+        "trades": 101,
+        "profit_factor": 1.759
+      },
+      "candidates": [
+        {
+          "idea": "dip_buy",
+          "ticker": "QQQ",
+          "metrics": {
+            "final_equity": 152660.63,
+            "total_return": 0.526606,
+            "max_drawdown": -0.280259,
+            "return_per_drawdown": 1.879,
+            "trades": 101,
+            "profit_factor": 1.759
+          },
+          "improvement": 0.0771
+        },
+        {
+          "idea": "dip_buy",
+          "ticker": "XLK",
+          "metrics": {
+            "final_equity": 151229.26,
+            "total_return": 0.512293,
+            "max_drawdown": -0.280839,
+            "return_per_drawdown": 1.8242,
+            "trades": 106,
+            "profit_factor": 1.6424
+          },
+          "improvement": 0.0223
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "step": 3,
+      "action": "stop: no eligible candidates",
+      "candidates": [],
+      "blocked": [
+        {
+          "ticker": "XLK",
+          "correlated_with": [
+            "QQQ"
+          ]
+        }
+      ]
+    }
+  ],
+  "chosen_sleeves": [
+    {
+      "idea": "dip_buy",
+      "ticker": "USO"
+    },
+    {
+      "idea": "dip_buy",
+      "ticker": "QQQ"
+    }
+  ],
+  "correlation": {
+    "QQQ": {
+      "QQQ": 1.0,
+      "XLK": 0.9718,
+      "USO": 0.047
+    },
+    "XLK": {
+      "QQQ": 0.9718,
+      "XLK": 1.0,
+      "USO": 0.0523
+    },
+    "USO": {
+      "QQQ": 0.047,
+      "XLK": 0.0523,
+      "USO": 1.0
+    }
+  },
+  "candidate_correlation": {
+    "QQQ": {
+      "QQQ": 1.0,
+      "XLK": 0.9718,
+      "USO": 0.047
+    },
+    "XLK": {
+      "QQQ": 0.9718,
+      "XLK": 1.0,
+      "USO": 0.0523
+    },
+    "USO": {
+      "QQQ": 0.047,
+      "XLK": 0.0523,
+      "USO": 1.0
+    }
+  },
+  "final_training_metrics": {
+    "final_equity": 152660.63,
+    "total_return": 0.526606,
+    "max_drawdown": -0.280259,
+    "return_per_drawdown": 1.879,
+    "trades": 101,
+    "profit_factor": 1.759
+  }
+}

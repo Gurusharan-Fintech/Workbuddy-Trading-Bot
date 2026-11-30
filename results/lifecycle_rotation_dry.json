@@ -1,0 +1,113 @@
+{
+  "method": "dry run; no orders sent and no files changed",
+  "rotation": {
+    "mode": "dry",
+    "ticker": "XLK",
+    "replace": "USO",
+    "correlations": {
+      "QQQ": 0.971759,
+      "GLD": 0.127154,
+      "USO": 0.052323
+    },
+    "current_return_per_drawdown": 1.879,
+    "candidate_metrics": {
+      "final_equity": 149496.1,
+      "total_return": 0.494961,
+      "max_drawdown": -0.303193,
+      "return_per_drawdown": 1.6325,
+      "trades": 117,
+      "profit_factor": 1.6726
+    },
+    "pass": false,
+    "problems": [
+      "correlation with QQQ is 0.972",
+      "candidate return per drawdown 1.6325 is below current 1.879"
+    ],
+    "effect": "no change"
+  },
+  "lines": {
+    "source": "results/sleeve_locked.json and results/locked_test.json",
+    "sleeves": {
+      "USO": {
+        "idea": "dip_buy",
+        "tested_max_drawdown": -0.010262,
+        "kill_line": -0.020524,
+        "tested_trades": 22
+      },
+      "QQQ": {
+        "idea": "dip_buy",
+        "tested_max_drawdown": -0.00657,
+        "kill_line": -0.01314,
+        "tested_trades": 26
+      },
+      "XLK": {
+        "idea": "dip_buy",
+        "tested_max_drawdown": -0.006302,
+        "kill_line": -0.012604,
+        "tested_trades": 21
+      }
+    },
+    "core": {
+      "source": "results/locked_test.json",
+      "worst_tested_drawdown": -0.189879,
+      "alert_line": -0.2848185,
+      "human_change_only": true
+    },
+    "statuses": {
+      "keep": "drawdown inside half the kill line and live trades at least 5",
+      "watch": "drawdown past half the kill line or fewer than 5 live trades",
+      "review": "human review requested after 3 months live or trade-rate drift",
+      "out": "sleeve disabled by kill line or a human removal reason"
+    },
+    "trade_rate": {
+      "minimum_live_days": 63,
+      "low_multiple": 0.5,
+      "high_multiple": 2.0
+    },
+    "removal_reasons_file": "config/removal_reasons.json",
+    "change_log_file": "config/lifecycle_change_log.json",
+    "human_change_only": [
+      "config/removal_reasons.json",
+      "config/account.json core block"
+    ]
+  },
+  "statuses": {
+    "USO": {
+      "status": "watch",
+      "drawdown": 0.0,
+      "kill_line": -0.020524,
+      "live_trades": 0,
+      "reason": "drawdown past half the kill line or fewer than 5 live trades"
+    },
+    "QQQ": {
+      "status": "watch",
+      "drawdown": 0.0,
+      "kill_line": -0.01314,
+      "live_trades": 0,
+      "reason": "drawdown past half the kill line or fewer than 5 live trades"
+    }
+  },
+  "bench": [
+    {
+      "ticker": "XLK",
+      "idea": "dip_buy",
+      "training_return": 0.003026,
+      "trades": 44,
+      "profit_factor": 1.3155
+    }
+  ],
+  "removal_reasons": {
+    "human_change_only": true,
+    "note": "Only a human may edit this file. The bot reads it but never writes it.",
+    "reasons": [
+      "crossed kill line",
+      "not re-picked",
+      "trading more than twice / less than half as often as in testing after at least 3 months live"
+    ],
+    "entries": []
+  },
+  "change_log": {
+    "note": "Append-only record of bot lifecycle changes and queued rotations. Bot may write this file.",
+    "events": []
+  }
+}

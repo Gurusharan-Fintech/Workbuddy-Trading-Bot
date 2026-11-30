@@ -1,0 +1,49 @@
+/* Backtest page only. Every rule is scoped to body[data-page="backtest"].
+   Palette, type, radii, chart data and every number come from the shared
+   stylesheet and the frozen result files. */
+
+/* Top KPI panes: the figure sits in the exact centre of the pane. The label
+   stays where it was, as a caption in the top-left corner. */
+body[data-page="backtest"] .glass.kpi {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+body[data-page="backtest"] .glass.kpi .label {
+  position: absolute;
+  top: 24px;
+  left: 26px;
+  text-align: left;
+}
+
+/* Profit by lane and the summary glass pane share one grid column, so both
+   take the same width. The stack stretches to the row height set by Monthly
+   P&L and the two panels grow into the space that used to sit empty below
+   the short lane chart. */
+body[data-page="backtest"] .pattern-grid > .lane-stack {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+body[data-page="backtest"] .lane-stack > .panel,
+body[data-page="backtest"] .lane-stack > .glass {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Same horizontal padding as the sibling panels keeps the text edges in line. */
+body[data-page="backtest"] .lane-stack > .glass {
+  padding: 28px 32px;
+}
+
+body[data-page="backtest"] .lane-stack .metric-list {
+  width: 100%;
+}

@@ -1,0 +1,31 @@
+/* Sleeves page only. Every rule is scoped to body[data-page="sleeves"]. */
+
+/* One vertical stack with even spacing between sections. */
+body[data-page="sleeves"] .section {
+  margin: 0 0 32px;
+}
+
+body[data-page="sleeves"] .section-title {
+  margin-bottom: 16px;
+}
+
+/* Full-width glass panels on a shared left and right edge. */
+body[data-page="sleeves"] .panel {
+  width: 100%;
+  margin: 0;
+  padding: 24px;
+}
+
+/* The results table fills the panel, so no horizontal scrollbar. */
+body[data-page="sleeves"] .table-wrap {
+  overflow-x: visible;
+}
+
+/* Quieter axis numbers and hairline grid on the locked curves chart. */
+body[data-page="sleeves"] #sleeve-curves .axis {
+  font-size: 12px;
+}
+
+body[data-page="sleeves"] #sleeve-curves .grid {
+  stroke-width: 0.5;
+}

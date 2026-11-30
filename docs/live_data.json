@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "status": "awaiting secrets",
+  "detail": "Add ALPACA_API_KEY and ALPACA_SECRET_KEY as GitHub Actions Secrets.",
+  "generated_at": "2026-11-30T14:40:00+00:00",
+  "paper": true,
+  "starting_balance": 100000.0,
+  "account": {
+    "equity": 100000.0,
+    "cash": 0.0,
+    "buying_power": 0.0
+  },
+  "summary": {
+    "pnl_vs_start": 0.0,
+    "daily_change": 0.0
+  },
+  "positions": [],
+  "open_orders": [],
+  "recent_orders": [],
+  "portfolio_history": []
+}

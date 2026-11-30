@@ -1,0 +1,262 @@
+{
+  "mode": "dry",
+  "as_of": "2026-11-19",
+  "steps": [
+    {
+      "step": "lock_check",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "initialized": true
+      }
+    },
+    {
+      "step": "trading_day_check",
+      "pass": true,
+      "detail": {
+        "trading_day": true
+      }
+    },
+    {
+      "step": "reconcile",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "first_run": false,
+        "tracked": {},
+        "broker_positions": {},
+        "unrecognized": [],
+        "missing": [],
+        "quantity_mismatch": [],
+        "mismatch_stop": false,
+        "hard_stop": false
+      }
+    },
+    {
+      "step": "lifecycle_check",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "core_drawdown": -0.021989,
+        "core_alert": false,
+        "actions": [],
+        "statuses": {
+          "USO": {
+            "status": "watch",
+            "drawdown": 0.0,
+            "kill_line": -0.020524,
+            "live_trades": 0,
+            "reason": "drawdown past half the kill line or fewer than 5 live trades"
+          },
+          "QQQ": {
+            "status": "watch",
+            "drawdown": 0.0,
+            "kill_line": -0.01314,
+            "live_trades": 0,
+            "reason": "drawdown past half the kill line or fewer than 5 live trades"
+          }
+        },
+        "changed_rules": false,
+        "pending_rotations": []
+      }
+    },
+    {
+      "step": "download_prices",
+      "pass": true,
+      "detail": {
+        "source": "cached_history_plus_fresh_bars",
+        "wrote_file": false
+      }
+    },
+    {
+      "step": "compute_regime",
+      "pass": true,
+      "detail": {
+        "regime": "risk_off"
+      }
+    },
+    {
+      "step": "compute_signals",
+      "pass": true,
+      "detail": {
+        "core_target": "GLD",
+        "sleeves": [
+          {
+            "ticker": "USO",
+            "state": "flat"
+          },
+          {
+            "ticker": "QQQ",
+            "state": "flat"
+          }
+        ]
+      }
+    },
+    {
+      "step": "apply_fed_call",
+      "pass": true,
+      "detail": {
+        "applied": false,
+        "call": null
+      }
+    },
+    {
+      "step": "share_counts",
+      "pass": true,
+      "detail": {
+        "orders": 1,
+        "pause_active": false,
+        "sell_all_active": false,
+        "bad_day_soft": false,
+        "borrowing_stop_active": false
+      }
+    },
+    {
+      "step": "risk_checks",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "problems": [],
+        "borrowing_allowed": true,
+        "capital_cap": 97801.1,
+        "projected_gross": 97537.38,
+        "projected_cash": 2462.62
+      }
+    },
+    {
+      "step": "queue_orders",
+      "pass": true,
+      "detail": {
+        "sent": [],
+        "dry": true
+      }
+    },
+    {
+      "step": "write_logs",
+      "pass": true,
+      "detail": {
+        "wrote": false
+      }
+    }
+  ],
+  "queued_orders": [],
+  "state_after": {
+    "initialized": "2026-11-20T08:00:08.650468+00:00",
+    "paper": true,
+    "holdings": {},
+    "sleeve_stops": {},
+    "placed_order_ids": [],
+    "queued_orders": [],
+    "runs": [],
+    "first_run_complete": true,
+    "last_equity": 97801.1,
+    "last_equity_date": "2026-11-19",
+    "equity_high_water": 100000.0,
+    "last_evening_run_date": "2026-11-27",
+    "last_missed_alert_date": "2026-11-24",
+    "live_days": 2,
+    "last_lifecycle_date": "2026-11-19",
+    "sleeve_drawdowns": {
+      "USO": 0.0,
+      "QQQ": 0.0
+    },
+    "sleeve_tracking": {
+      "USO": {
+        "start": "2026-10-23",
+        "high_water": 169.52999877929688
+      },
+      "QQQ": {
+        "start": "2026-10-23",
+        "high_water": 704.4000244140625
+      }
+    },
+    "borrowing_stop_active": false,
+    "last_morning_run_date": "2026-11-27",
+    "fills": [
+      {
+        "date": "2026-11-27",
+        "fill_date": "2026-11-27T14:31:23.348472+00:00",
+        "ticker": "GLD",
+        "side": "sell",
+        "qty": 14,
+        "price": 333.06,
+        "client_order_id": "lv-9219fe0ff533fca57b1e2fca",
+        "broker_order_id": "1de4d663-4467-40e0-85a3-18f3a4f1d7d1",
+        "sleeve": "core"
+      }
+    ]
+  },
+  "aborted": false,
+  "alert": null,
+  "first_run": false,
+  "limits": {
+    "pause_active": false,
+    "pause_file": "C:\\Users\\gurus\\OneDrive\\Documents\\HKUST\\Trading Bot\\config\\pause.flag",
+    "pause_created": false,
+    "sell_all_active": false,
+    "sell_all_file": "C:\\Users\\gurus\\OneDrive\\Documents\\HKUST\\Trading Bot\\config\\sell_everything.flag",
+    "bad_day_change": 0.0,
+    "bad_day_hard": false,
+    "bad_day_soft": false,
+    "equity_high_water": 100000.0,
+    "drawdown": -0.021989,
+    "backtest_worst_drawdown": -0.180083,
+    "borrowing_stop_active": false,
+    "core_alert_active": false,
+    "borrowing_resume_level": -0.090041,
+    "alerts": [],
+    "sleeve_funded_from_core": true,
+    "capital_cap": 97801.1,
+    "investable_capital": 97801.1
+  },
+  "lifecycle": {
+    "pass": true,
+    "core_drawdown": -0.021989,
+    "core_alert": false,
+    "actions": [],
+    "statuses": {
+      "USO": {
+        "status": "watch",
+        "drawdown": 0.0,
+        "kill_line": -0.020524,
+        "live_trades": 0,
+        "reason": "drawdown past half the kill line or fewer than 5 live trades"
+      },
+      "QQQ": {
+        "status": "watch",
+        "drawdown": 0.0,
+        "kill_line": -0.01314,
+        "live_trades": 0,
+        "reason": "drawdown past half the kill line or fewer than 5 live trades"
+      }
+    },
+    "changed_rules": false,
+    "pending_rotations": []
+  },
+  "targets": {
+    "as_of": "2026-11-19",
+    "regime": "risk_off",
+    "core_target": "GLD",
+    "sleeves": [
+      {
+        "idea": "dip_buy",
+        "ticker": "USO",
+        "size": 0.2,
+        "target": null,
+        "state": "flat",
+        "stop_pct": 0.08
+      },
+      {
+        "idea": "dip_buy",
+        "ticker": "QQQ",
+        "size": 0.2,
+        "target": null,
+        "state": "flat",
+        "stop_pct": 0.08
+      }
+    ],
+    "fed_applied": false
+  },
+  "dry_run_not_sent": true,
+  "note": "Saved dry-run only. No next-open order is queued or sent."
+}

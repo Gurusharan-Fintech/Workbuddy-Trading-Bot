@@ -1,0 +1,22 @@
+[
+  {
+    "label": "failure",
+    "configured": true,
+    "sent": true
+  },
+  {
+    "label": "evening",
+    "configured": true,
+    "sent": true
+  },
+  {
+    "label": "morning",
+    "configured": true,
+    "sent": true
+  },
+  {
+    "label": "missed",
+    "configured": true,
+    "sent": true
+  }
+]

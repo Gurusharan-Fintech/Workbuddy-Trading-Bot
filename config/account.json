@@ -1,0 +1,70 @@
+{
+  "engine": "QQQ",
+  "safe": "GLD",
+  "rule": {
+    "indicator": "sma",
+    "window": 200
+  },
+  "switch": "above the 200-day line hold engine; below hold safe asset",
+  "market_ticker": "SPY",
+  "cost_rate": 0.0005,
+  "starting_capital": 100000,
+  "selection_source": "results/core_selection.json",
+  "locked_test": {
+    "start": "2025-01-02",
+    "end": "2026-10-23",
+    "runs": 1,
+    "result": "results/locked_test.json"
+  },
+  "sleeves": [
+    {
+      "idea": "dip_buy",
+      "ticker": "QQQ"
+    },
+    {
+      "idea": "dip_buy",
+      "ticker": "XLK"
+    },
+    {
+      "idea": "dip_buy",
+      "ticker": "USO"
+    }
+  ],
+  "account": {
+    "core": {
+      "engine": "QQQ",
+      "safe": "GLD",
+      "rule": {
+        "indicator": "sma",
+        "window": 200
+      },
+      "weight": 1.0,
+      "leverage": false
+    },
+        "sleeves": [
+          {
+            "idea": "dip_buy",
+            "ticker": "USO",
+            "size": 0.2,
+            "enabled": true
+          },
+          {
+            "idea": "dip_buy",
+            "ticker": "QQQ",
+            "size": 0.2,
+            "enabled": true
+          }
+        ],
+    "margin": "sleeves may be bought on margin; core stays fully invested",
+    "volatile_day_sleeve_size": 0.1,
+    "max_sleeves": 3,
+    "correlation_limit": 0.6,
+    "selection_source": "results/account_selection.json",
+    "locked_test": {
+      "start": "2025-01-02",
+      "end": "2026-10-23",
+      "runs": 1,
+      "result": "results/account_locked.json"
+    }
+  }
+}

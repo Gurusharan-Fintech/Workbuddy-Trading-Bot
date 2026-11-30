@@ -1,0 +1,115 @@
+{
+  "as_of": "2026-11-19",
+  "method": "dry run, no orders sent, no files changed",
+  "scenarios": {
+    "baseline": {
+      "aborted": false,
+      "orders": [
+        {
+          "ticker": "GLD",
+          "side": "buy",
+          "qty": 192,
+          "sleeve": "core"
+        },
+        {
+          "ticker": "USO",
+          "side": "buy",
+          "qty": 96,
+          "sleeve": "dip_buy_USO"
+        }
+      ],
+      "pause_active": false,
+      "bad_day_soft": false,
+      "bad_day_hard": false,
+      "borrowing_stop_active": false,
+      "sell_all_active": false
+    },
+    "pause_file": {
+      "aborted": false,
+      "orders": [
+        {
+          "ticker": "GLD",
+          "side": "buy",
+          "qty": 192,
+          "sleeve": "core"
+        }
+      ],
+      "pause_active": true,
+      "bad_day_soft": false,
+      "bad_day_hard": false,
+      "borrowing_stop_active": false,
+      "sell_all_active": false
+    },
+    "bad_day_over_3pct": {
+      "aborted": false,
+      "orders": [
+        {
+          "ticker": "GLD",
+          "side": "buy",
+          "qty": 192,
+          "sleeve": "core"
+        }
+      ],
+      "pause_active": false,
+      "bad_day_soft": true,
+      "bad_day_hard": false,
+      "borrowing_stop_active": false,
+      "sell_all_active": false
+    },
+    "bad_day_over_5pct": {
+      "aborted": false,
+      "orders": [
+        {
+          "ticker": "GLD",
+          "side": "buy",
+          "qty": 192,
+          "sleeve": "core"
+        }
+      ],
+      "pause_active": true,
+      "bad_day_soft": false,
+      "bad_day_hard": true,
+      "borrowing_stop_active": false,
+      "sell_all_active": false
+    },
+    "borrowing_stop": {
+      "aborted": false,
+      "orders": [
+        {
+          "ticker": "GLD",
+          "side": "buy",
+          "qty": 154,
+          "sleeve": "core"
+        },
+        {
+          "ticker": "USO",
+          "side": "buy",
+          "qty": 96,
+          "sleeve": "dip_buy_USO"
+        }
+      ],
+      "pause_active": false,
+      "bad_day_soft": false,
+      "bad_day_hard": false,
+      "borrowing_stop_active": true,
+      "sell_all_active": false
+    }
+  },
+  "controls": [
+    {
+      "command": "pause the bot",
+      "action": "would create pause file",
+      "next_run": "next evening: core follows its rule, no new sleeve trades, no new borrowing, existing exits and stops stay active"
+    },
+    {
+      "command": "sell everything",
+      "action": "would create sell-everything file",
+      "next_run": "next evening: sell every tracked holding at the open; no new buys"
+    },
+    {
+      "command": "resume the bot",
+      "action": "would remove pause and sell-everything files",
+      "next_run": "next evening: core follows its rule; new sleeve trades allowed unless a bad-day or borrowing limit applies"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+gap_group,count,explanation
+fills,4,Broker fills and cancellations differ from the replay's next-open simulated fills.
+timing,1,"Paper decisions were queued for the next open, so fills land on a later session than the decision."
+data,0,Paper fills include instruments or prices outside the adjusted daily study-price data.
+rounding,0,Whole-share sizing and available cash leave residual cash that the fractional replay does not hold.
+limits,0,Risk limiters reduce or block exposure without changing any trading rule.
+rules,0,The live account rule or saved call differs from the signal path used by the replay.

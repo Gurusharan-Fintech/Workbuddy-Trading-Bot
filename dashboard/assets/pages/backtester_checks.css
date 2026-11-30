@@ -1,0 +1,12 @@
+/* Checks page only. The glass panel, metric rows and pass/fail badges are
+   styled by the shared dashboard/assets/style.css. The rule below only tunes
+   the Measurements heading now that it sits inside its glass panel, and stays
+   scoped to this page so no other dashboard is affected. */
+
+body[data-page="backtester_checks"] {
+  /* Shared styles cover Checks; new rules are added only for a specific change. */
+}
+
+body[data-page="backtester_checks"] .panel.measurements h2 {
+  margin-bottom: 20px;
+}

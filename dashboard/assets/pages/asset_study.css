@@ -1,0 +1,25 @@
+/* Asset Study only. Palette, type family and shared layout stay in style.css. */
+
+/* The two chart sections share one row, so let the shorter one grow to the
+   height of the taller one. The panels then fill their section evenly. */
+body[data-page="asset_study"] .panel-grid.two {
+  align-items: stretch;
+}
+
+body[data-page="asset_study"] .panel-grid.two > .section {
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-page="asset_study"] .panel-grid.two > .section > .panel {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The heatmap is built in a compact SVG coordinate space, so its label text
+   needs a larger value there to read at panel width. */
+body[data-page="asset_study"] .chart.heatmap .axis {
+  font-size: 22px;
+}

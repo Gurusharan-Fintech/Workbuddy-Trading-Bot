@@ -1,0 +1,42 @@
+{
+  "fed_layer": {
+    "enabled": true,
+    "calls_dir": "calls/fed"
+  },
+  "data_live": "data/live/prices.csv",
+  "state": "config/state.json",
+  "evening_steps": [
+    "lock_check",
+    "trading_day_check",
+    "reconcile",
+    "lifecycle_check",
+    "download_prices",
+    "compute_regime",
+    "compute_signals",
+    "apply_fed_call",
+    "share_counts",
+    "risk_checks",
+    "queue_orders",
+    "write_logs"
+  ],
+  "risk": {
+    "pause_file": "config/pause.flag",
+    "sell_all_file": "config/sell_everything.flag",
+    "bad_day_hard": -0.05,
+    "bad_day_soft": -0.03,
+    "borrowing_resume_fraction": 0.5
+  },
+  "schedule": {
+    "evening_start_et": "19:00",
+    "evening_end_et": "23:30",
+    "morning_start_et": "09:30",
+    "morning_end_et": "10:00",
+    "missed_check_et": "23:30",
+    "state_keys": {
+      "evening": "last_evening_run_date",
+      "morning": "last_morning_run_date",
+      "missed": "last_missed_alert_date"
+    }
+  },
+  "real_run_hours_et": [19, 24]
+}

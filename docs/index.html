@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Bot | Public Paper Dashboard</title>
+<style>
+:root{--paper:#F4EFE5;--sheet:#FAF7EF;--ink:#17140F;--muted:#776C5D;--line:#D9CEBB;--orange:#B65320;--forest:#3E6849;--brick:#9C3B31;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.55}
+a{color:var(--orange)}.wrap{max-width:1180px;margin:0 auto;padding:34px 28px 70px}.masthead{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+h1{font-family:var(--serif);font-size:42px;line-height:1.05;letter-spacing:-.03em;margin:0 0 8px;font-weight:500}.sub{color:var(--muted);max-width:620px;margin:0}.badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--sheet);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--forest)}.badge.error::before{background:var(--brick)}.badge.wait::before{background:var(--orange)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.card{background:rgba(250,247,239,.72);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:0 12px 32px rgba(76,58,36,.06)}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.13em}.figure{font-family:var(--mono);font-size:30px;letter-spacing:-.04em;margin-top:8px;font-variant-numeric:tabular-nums}.positive{color:var(--forest)}.negative{color:var(--brick)}
+.grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.panel{margin-bottom:18px}.panel h2{font-family:var(--serif);font-size:25px;font-weight:500;margin:0 0 14px}.note{color:var(--muted);font-size:12px;margin:8px 0 0}
+svg{width:100%;height:auto;display:block}.axis{fill:var(--muted);font-size:10px}.gridline{stroke:var(--line);stroke-width:1}.line{fill:none;stroke:var(--orange);stroke-width:2}.baseline{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--line);padding:9px 8px}td{border-bottom:1px solid var(--line-soft,#E8DFD0);padding:9px 8px}.num{text-align:right}.ticker{font-family:var(--mono);font-weight:700}.empty{color:var(--muted);padding:14px 0}.footer{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.masthead{display:block}.badge{display:inline-flex;margin-top:14px}.kpis{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.figure{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div><h1>Trading Desk</h1><p class="sub">Public, read-only view of an Alpaca paper account. No credentials are exposed and no one can place, cancel, or change an order from this page.</p></div>
+    <span id="status" class="badge wait">Loading</span>
+  </header>
+
+  <section class="kpis">
+    <div class="card"><div class="label">Starting balance</div><div class="figure" id="start">$100,000.00</div></div>
+    <div class="card"><div class="label">Current equity</div><div class="figure" id="equity">$100,000.00</div></div>
+    <div class="card"><div class="label">Profit or loss</div><div class="figure" id="pnl">$0.00</div></div>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card panel"><h2>Portfolio</h2><div id="chart"></div><p class="note" id="updated">Waiting for snapshot</p></section>
+      <section class="card panel"><h2>Recent orders</h2><div id="recent"></div></section>
+    </div>
+    <div>
+      <section class="card panel"><h2>Open positions</h2><div id="positions"></div></section>
+      <section class="card panel"><h2>Open orders</h2><div id="orders"></div></section>
+      <section class="card panel"><h2>About this account</h2><p>This is a paper account used to test a rules-based ETF strategy. The snapshot is refreshed by a scheduled read-only GitHub Action. GitHub Actions Secrets hold the broker keys. The browser never sees them.</p><p class="note">Data can be delayed by up to 15 minutes. This is not investment advice.</p></section>
+    </div>
+  </div>
+
+  <footer class="footer">Built in WorkBuddy. <a href="https://github.com/Gurusharan-Fintech/Workbuddy-Trading-Bot">View the source code</a>.</footer>
+</div>
+<script>
+const RAW='https://raw.githubusercontent.com/Gurusharan-Fintech/Workbuddy-Trading-Bot/main/docs/live_data.json';
+function money(v){const n=Number(v||0);return (n>0?'+':n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function cls(v){return Number(v||0)>0?'positive':Number(v||0)<0?'negative':''}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rows(items,cols){if(!items||!items.length)return '<div class="empty">None</div>';let h='<table><thead><tr>'+cols.map(c=>'<th class="'+(c.num?'num':'')+'">'+c.label+'</th>').join('')+'</tr></thead><tbody>';for(const it of items){h+='<tr>'+cols.map(c=>'<td class="'+(c.num?'num':'')+'">'+(c.ticker?'<span class="ticker">'+esc(it[c.key])+'</span>':esc(it[c.key]))+'</td>').join('')+'</tr>'}return h+'</tbody></table>'}
+function chart(data){const vals=(data.portfolio_history||[]).map(x=>Number(x.value)).filter(Boolean);if(vals.length<2){document.getElementById('chart').innerHTML='<div class="empty">No portfolio history yet</div>';return}const min=Math.min(...vals),max=Math.max(...vals),pad=(max-min)*0.08||1,lo=min-pad,hi=max+pad,w=760,h=220,l=8,r=8,t=12,b=26;const pts=vals.map((v,i)=>[l+i/(vals.length-1)*(w-l-r),t+(hi-v)/(hi-lo)*(h-t-b)]);const line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');const y0=t+(hi-data.starting_balance)/(hi-lo)*(h-t-b);document.getElementById('chart').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Portfolio history"><line class="gridline" x1="'+l+'" x2="'+(w-r)+'" y1="'+(h-b)+'" y2="'+(h-b)+'"/><line class="baseline" x1="'+l+'" x2="'+(w-r)+'" y1="'+y0+'" y2="'+y0+'"/><polyline class="line" points="'+line+'"/></svg>'}
+function render(d){const st=document.getElementById('status');st.className='badge'+(d.ok?'':d.status==='awaiting secrets'?' wait':' error');st.textContent=d.status||'Unknown';document.getElementById('start').innerHTML='$'+Number(d.starting_balance||100000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const eq=Number(d.account?.equity||0);document.getElementById('equity').innerHTML='$'+eq.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});const pnl=Number(d.summary?.pnl_vs_start||0);document.getElementById('pnl').innerHTML=money(pnl);document.getElementById('pnl').className='figure '+cls(pnl);document.getElementById('updated').textContent='Last snapshot: '+(d.generated_at?new Date(d.generated_at).toLocaleString():'unknown')+(d.detail?' · '+d.detail:'');chart(d);document.getElementById('positions').innerHTML=rows(d.positions,[{label:'Ticker',key:'symbol',ticker:true},{label:'Qty',key:'qty',num:true},{label:'Unrealized',key:'unrealized_pl',num:true}]);document.getElementById('orders').innerHTML=rows(d.open_orders,[{label:'Ticker',key:'symbol',ticker:true},{label:'Side',key:'side'},{label:'Qty',key:'qty',num:true},{label:'Status',key:'status'}]);document.getElementById('recent').innerHTML=rows(d.recent_orders,[{label:'Date',key:'created_at'},{label:'Ticker',key:'symbol',ticker:true},{label:'Side',key:'side'},{label:'Qty',key:'filled_qty',num:true},{label:'Price',key:'filled_avg_price',num:true},{label:'Status',key:'status'}])}
+async function load(){try{let r=await fetch(RAW+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('github');render(await r.json())}catch(e){try{let r=await fetch('live_data.json?t='+Date.now(),{cache:'no-store'});render(await r.json())}catch(e2){render({ok:false,status:'snapshot unavailable',detail:'The public snapshot could not be loaded.'})}}}
+load();setInterval(load,30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+{
+  "method": {
+    "window": [
+      "2026-11-19",
+      "2026-11-27"
+    ],
+    "starting_capital": 100000.0,
+    "starting_state": {
+      "initialized": "2026-11-20T08:00:08.650468+00:00",
+      "paper": true,
+      "holdings": {
+        "GLD": {
+          "qty": 309,
+          "sleeve": "core",
+          "entry_date": "2026-11-20",
+          "entry_price": 337.98,
+          "client_order_id": "lv-c84b7b43f12125ace0c0c536",
+          "broker_order_id": "8ce7bb19-3317-4210-a2b2-5e8797a90aa9",
+          "filled_at": "2026-11-23T09:31:30.957713-04:00"
+        }
+      },
+      "sleeve_stops": {},
+      "placed_order_ids": [
+        "lv-9219fe0ff533fca57b1e2fca",
+        "lv-c84b7b43f12125ace0c0c536"
+      ],
+      "queued_orders": [],
+      "runs": [],
+      "first_run_complete": true,
+      "last_equity": 96835.83,
+      "last_equity_date": "2026-11-25",
+      "equity_high_water": 100000.0,
+      "last_evening_run_date": "2026-11-27",
+      "last_missed_alert_date": "2026-11-24",
+      "live_days": 1,
+      "last_lifecycle_date": "2026-11-25",
+      "sleeve_drawdowns": {
+        "USO": 0.0,
+        "QQQ": 0.0
+      },
+      "sleeve_tracking": {
+        "USO": {
+          "start": "2026-10-23",
+          "high_water": 169.52999877929688
+        },
+        "QQQ": {
+          "start": "2026-10-23",
+          "high_water": 704.4000244140625
+        }
+      },
+      "borrowing_stop_active": false,
+      "last_morning_run_date": "2026-11-27"
+    },
+    "price_source": "cached_history_plus_fresh_bars",
+    "fed_calls": [],
+    "saved_review_reruns": [
+      {
+        "quarter_end": "2024-03-31",
+        "as_of_used": "2024-03-31",
+        "picks": [
+          {
+            "idea": "breakout",
+            "ticker": "XLB",
+            "rank": 0.031736,
+            "check_return": 4.5e-05,
+            "check_max_drawdown": -0.001419,
+            "pick_return": 0.002602,
+            "pick_trades": 6,
+            "pick_profit_factor": 2.6083
+          }
+        ],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 12,
+          "pick_profit": 4,
+          "enough_trades": 4,
+          "profit_factor": 3,
+          "neighbors": 1,
+          "check_profit": 1
+        },
+        "empty_slots": 2
+      },
+      {
+        "quarter_end": "2024-06-30",
+        "as_of_used": "2024-06-30",
+        "picks": [
+          {
+            "idea": "dip_buy",
+            "ticker": "XLK",
+            "rank": 1.755046,
+            "check_return": 0.005584,
+            "check_max_drawdown": -0.003182,
+            "pick_return": 0.008543,
+            "pick_trades": 32,
+            "pick_profit_factor": 2.0443
+          }
+        ],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 9,
+          "pick_profit": 4,
+          "enough_trades": 4,
+          "profit_factor": 2,
+          "neighbors": 1,
+          "check_profit": 1
+        },
+        "empty_slots": 2
+      },
+      {
+        "quarter_end": "2024-09-30",
+        "as_of_used": "2024-09-30",
+        "picks": [
+          {
+            "idea": "dip_buy",
+            "ticker": "XLK",
+            "rank": 1.127217,
+            "check_return": 0.002748,
+            "check_max_drawdown": -0.002437,
+            "pick_return": 0.005649,
+            "pick_trades": 34,
+            "pick_profit_factor": 1.5563
+          }
+        ],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 9,
+          "pick_profit": 3,
+          "enough_trades": 3,
+          "profit_factor": 3,
+          "neighbors": 2,
+          "check_profit": 1
+        },
+        "empty_slots": 2
+      },
+      {
+        "quarter_end": "2024-12-31",
+        "as_of_used": "2024-12-31",
+        "picks": [],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 9,
+          "pick_profit": 3,
+          "enough_trades": 3,
+          "profit_factor": 2,
+          "neighbors": 1,
+          "check_profit": 0
+        },
+        "empty_slots": 3
+      },
+      {
+        "quarter_end": "2025-03-31",
+        "as_of_used": "2025-03-31",
+        "picks": [
+          {
+            "idea": "dip_buy",
+            "ticker": "XLK",
+            "rank": 0.282311,
+            "check_return": 0.001421,
+            "check_max_drawdown": -0.005035,
+            "pick_return": 0.004037,
+            "pick_trades": 39,
+            "pick_profit_factor": 1.4113
+          }
+        ],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 9,
+          "pick_profit": 4,
+          "enough_trades": 4,
+          "profit_factor": 4,
+          "neighbors": 1,
+          "check_profit": 1
+        },
+        "empty_slots": 2
+      },
+      {
+        "quarter_end": "2025-06-30",
+        "as_of_used": "2025-06-30",
+        "picks": [],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 11,
+          "pick_profit": 3,
+          "enough_trades": 3,
+          "profit_factor": 1,
+          "neighbors": 0,
+          "check_profit": 0
+        },
+        "empty_slots": 3
+      },
+      {
+        "quarter_end": "2025-09-30",
+        "as_of_used": "2025-09-30",
+        "picks": [],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 6,
+          "pick_profit": 2,
+          "enough_trades": 2,
+          "profit_factor": 1,
+          "neighbors": 0,
+          "check_profit": 0
+        },
+        "empty_slots": 3
+      },
+      {
+        "quarter_end": "2025-12-31",
+        "as_of_used": "2025-12-31",
+        "picks": [],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 5,
+          "pick_profit": 1,
+          "enough_trades": 1,
+          "profit_factor": 1,
+          "neighbors": 0,
+          "check_profit": 0
+        },
+        "empty_slots": 3
+      },
+      {
+        "quarter_end": "2026-03-31",
+        "as_of_used": "2026-03-31",
+        "picks": [],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 7,
+          "pick_profit": 4,
+          "enough_trades": 4,
+          "profit_factor": 2,
+          "neighbors": 0,
+          "check_profit": 0
+        },
+        "empty_slots": 3
+      },
+      {
+        "quarter_end": "2026-06-30",
+        "as_of_used": "2026-06-30",
+        "picks": [
+          {
+            "idea": "breakout",
+            "ticker": "SLV",
+            "rank": 0.802828,
+            "check_return": 0.002522,
+            "check_max_drawdown": -0.003141,
+            "pick_return": 0.002781,
+            "pick_trades": 8,
+            "pick_profit_factor": 6.5625
+          }
+        ],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 11,
+          "pick_profit": 5,
+          "enough_trades": 5,
+          "profit_factor": 4,
+          "neighbors": 2,
+          "check_profit": 1
+        },
+        "empty_slots": 2
+      },
+      {
+        "quarter_end": "2026-09-30",
+        "as_of_used": "2026-09-30",
+        "picks": [
+          {
+            "idea": "breakout",
+            "ticker": "SLV",
+            "rank": 0.834749,
+            "check_return": 0.002622,
+            "check_max_drawdown": -0.003141,
+            "pick_return": 0.002882,
+            "pick_trades": 7,
+            "pick_profit_factor": 8.2031
+          },
+          {
+            "idea": "breakout",
+            "ticker": "XLK",
+            "rank": 0.286174,
+            "check_return": 0.000377,
+            "check_max_drawdown": -0.001317,
+            "pick_return": 0.003523,
+            "pick_trades": 8,
+            "pick_profit_factor": 3.1777
+          }
+        ],
+        "gate_counts": {
+          "pairs": 42,
+          "label_fit": 9,
+          "pick_profit": 5,
+          "enough_trades": 5,
+          "profit_factor": 4,
+          "neighbors": 3,
+          "check_profit": 2
+        },
+        "empty_slots": 1
+      }
+    ],
+    "review_reruns_applied": false,
+    "cost_rate": 0.0005
+  },
+  "paper_equity": [
+    {
+      "date": "2026-11-19",
+      "equity": 100000.0
+    },
+    {
+      "date": "2026-11-20",
+      "equity": 100000.0
+    },
+    {
+      "date": "2026-11-21",
+      "equity": 100000.0
+    },
+    {
+      "date": "2026-11-24",
+      "equity": 98467.35
+    },
+    {
+      "date": "2026-11-25",
+      "equity": 96128.22
+    },
+    {
+      "date": "2026-11-26",
+      "equity": 96746.22
+    }
+  ],
+  "backtest_equity": [
+    {
+      "date": "2026-11-19",
+      "equity": 100000.0
+    },
+    {
+      "date": "2026-11-20",
+      "equity": 98693.04
+    },
+    {
+      "date": "2026-11-23",
+      "equity": 101797.2
+    },
+    {
+      "date": "2026-11-24",
+      "equity": 99482.08
+    },
+    {
+      "date": "2026-11-25",
+      "equity": 100093.74
+    }
+  ],
+  "bot_strategy_fills": 0,
+  "paper_fill_count": 2,
+  "bot_log_count": 3,
+  "trade_alignment": [
+    {
+      "source": "bot_log",
+      "date": "2026-11-27",
+      "order_id": "1de4d663-4467-40e0-85a3-18f3a4f1d7d1",
+      "client_order_id": "lv-9219fe0ff533fca57b1e2fca",
+      "ticker": "GLD",
+      "side": "sell",
+      "shares": 14,
+      "status": "filled",
+      "order_type": "market",
+      "paper_price": 333.06,
+      "backtest_date": null,
+      "backtest_price": null,
+      "backtest_shares": null,
+      "diff_pct": null,
+      "diff_dollars": null,
+      "gap_group": "fills",
+      "gap_explanation": "Broker fills and cancellations differ from the replay's next-open simulated fills."
+    },
+    {
+      "source": "bot_log",
+      "date": "2026-11-23",
+      "order_id": "8ce7bb19-3317-4210-a2b2-5e8797a90aa9",
+      "client_order_id": "lv-c84b7b43f12125ace0c0c536",
+      "ticker": "GLD",
+      "side": "buy",
+      "shares": 309,
+      "status": "filled",
+      "order_type": "market",
+      "paper_price": 337.98,
+      "backtest_date": null,
+      "backtest_price": null,
+      "backtest_shares": null,
+      "diff_pct": null,
+      "diff_dollars": null,
+      "gap_group": "fills",
+      "gap_explanation": "Broker fills and cancellations differ from the replay's next-open simulated fills."
+    },
+    {
+      "source": "bot_log_queued",
+      "date": "2026-11-19",
+      "order_id": "lv-2047c6030c7979f810b92907",
+      "client_order_id": "lv-2047c6030c7979f810b92907",
+      "ticker": "GLD",
+      "side": "buy",
+      "shares": 294,
+      "status": "queued_not_sent",
+      "order_type": "market_on_open",
+      "paper_price": null,
+      "backtest_date": null,
+      "backtest_price": null,
+      "backtest_shares": null,
+      "diff_pct": null,
+      "diff_dollars": null,
+      "gap_group": "timing",
+      "gap_explanation": "Paper decisions were queued for the next open, so fills land on a later session than the decision."
+    },
+    {
+      "source": "alpaca_fill",
+      "date": "2026-11-27",
+      "order_id": "1de4d663-4467-40e0-85a3-18f3a4f1d7d1",
+      "client_order_id": "lv-9219fe0ff533fca57b1e2fca",
+      "ticker": "GLD",
+      "side": "sell",
+      "shares": 14,
+      "status": "filled",
+      "order_type": "market",
+      "paper_price": 333.06,
+      "backtest_date": null,
+      "backtest_price": null,
+      "backtest_shares": null,
+      "diff_pct": null,
+      "diff_dollars": null,
+      "gap_group": "fills",
+      "gap_explanation": "Broker fills and cancellations differ from the replay's next-open simulated fills."
+    },
+    {
+      "source": "alpaca_fill",
+      "date": "2026-11-23",
+      "order_id": "8ce7bb19-3317-4210-a2b2-5e8797a90aa9",
+      "client_order_id": "lv-c84b7b43f12125ace0c0c536",
+      "ticker": "GLD",
+      "side": "buy",
+      "shares": 309,
+      "status": "filled",
+      "order_type": "market",
+      "paper_price": 337.98,
+      "backtest_date": null,
+      "backtest_price": null,
+      "backtest_shares": null,
+      "diff_pct": null,
+      "diff_dollars": null,
+      "gap_group": "fills",
+      "gap_explanation": "Broker fills and cancellations differ from the replay's next-open simulated fills."
+    }
+  ],
+  "gap_groups": [
+    {
+      "gap_group": "fills",
+      "count": 4,
+      "explanation": "Broker fills and cancellations differ from the replay's next-open simulated fills."
+    },
+    {
+      "gap_group": "timing",
+      "count": 1,
+      "explanation": "Paper decisions were queued for the next open, so fills land on a later session than the decision."
+    },
+    {
+      "gap_group": "data",
+      "count": 0,
+      "explanation": "Paper fills include instruments or prices outside the adjusted daily study-price data."
+    },
+    {
+      "gap_group": "rounding",
+      "count": 0,
+      "explanation": "Whole-share sizing and available cash leave residual cash that the fractional replay does not hold."
+    },
+    {
+      "gap_group": "limits",
+      "count": 0,
+      "explanation": "Risk limiters reduce or block exposure without changing any trading rule."
+    },
+    {
+      "gap_group": "rules",
+      "count": 0,
+      "explanation": "The live account rule or saved call differs from the signal path used by the replay."
+    }
+  ],
+  "replay_metrics": {
+    "final_equity": 100093.74,
+    "total_return": 0.000937,
+    "max_drawdown": -0.022742,
+    "return_per_drawdown": 0.0412,
+    "trades": 0,
+    "profit_factor": null
+  }
+}

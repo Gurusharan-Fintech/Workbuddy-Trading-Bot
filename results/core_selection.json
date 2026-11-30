@@ -1,0 +1,144 @@
+{
+  "engine": "QQQ",
+  "safe": "GLD",
+  "rule": {
+    "indicator": "sma",
+    "window": 200
+  },
+  "training": {
+    "start": "2022-01-03",
+    "end": "2024-12-31",
+    "sessions": 1094,
+    "engine_down_sessions": 366
+  },
+  "engine_candidates": [
+    {
+      "ticker": "SPY",
+      "trend_gap": 0.00217134
+    },
+    {
+      "ticker": "QQQ",
+      "trend_gap": 0.00301498
+    },
+    {
+      "ticker": "IWM",
+      "trend_gap": 0.00188588
+    },
+    {
+      "ticker": "DIA",
+      "trend_gap": 0.00139148
+    }
+  ],
+  "safe_candidates": [
+    {
+      "ticker": "BIL",
+      "return_on_engine_down_days": 4.587e-05,
+      "correlation_with_engine": 0.03273121,
+      "correlation_below_0_5": true,
+      "beats_bil": false
+    },
+    {
+      "ticker": "SHY",
+      "return_on_engine_down_days": -9.314e-05,
+      "correlation_with_engine": 0.13883373,
+      "correlation_below_0_5": true,
+      "beats_bil": false
+    },
+    {
+      "ticker": "IEF",
+      "return_on_engine_down_days": -0.00038996,
+      "correlation_with_engine": 0.12509247,
+      "correlation_below_0_5": true,
+      "beats_bil": false
+    },
+    {
+      "ticker": "TLT",
+      "return_on_engine_down_days": -0.000914,
+      "correlation_with_engine": 0.08718618,
+      "correlation_below_0_5": true,
+      "beats_bil": false
+    },
+    {
+      "ticker": "GLD",
+      "return_on_engine_down_days": 0.00012014,
+      "correlation_with_engine": 0.13516611,
+      "correlation_below_0_5": true,
+      "beats_bil": true
+    }
+  ],
+  "cash_return_on_engine_down_days": 4.587e-05,
+  "look_ahead_guard": {
+    "dates_checked": 30,
+    "signals_changed": 0
+  },
+  "neighbors": [
+    {
+      "name": "core_200_sma",
+      "rule": {
+        "indicator": "sma",
+        "window": 200
+      },
+      "final_equity": 146802.5,
+      "total_return": 0.468025,
+      "trades": 34,
+      "pass": true
+    },
+    {
+      "name": "sma_100",
+      "rule": {
+        "indicator": "sma",
+        "window": 100
+      },
+      "final_equity": 125246.75,
+      "total_return": 0.252467,
+      "trades": 50,
+      "pass": true
+    },
+    {
+      "name": "sma_150",
+      "rule": {
+        "indicator": "sma",
+        "window": 150
+      },
+      "final_equity": 168342.75,
+      "total_return": 0.683428,
+      "trades": 30,
+      "pass": true
+    },
+    {
+      "name": "sma_250",
+      "rule": {
+        "indicator": "sma",
+        "window": 250
+      },
+      "final_equity": 144287.93,
+      "total_return": 0.442879,
+      "trades": 28,
+      "pass": true
+    },
+    {
+      "name": "ema_200",
+      "rule": {
+        "indicator": "ema",
+        "window": 200
+      },
+      "final_equity": 123864.86,
+      "total_return": 0.238649,
+      "trades": 42,
+      "pass": true
+    },
+    {
+      "name": "cross_50_200",
+      "rule": {
+        "indicator": "cross",
+        "fast": 50,
+        "slow": 200
+      },
+      "final_equity": 134270.97,
+      "total_return": 0.34271,
+      "trades": 6,
+      "pass": true
+    }
+  ],
+  "all_training_checks_pass": true
+}

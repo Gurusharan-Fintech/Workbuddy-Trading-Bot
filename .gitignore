@@ -1,0 +1,30 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
+
+# Runtime and private state
+config/state.json
+logs/
+archive/
+calls/
+
+# Large generated video work
+video/
+*.mp4
+*.webm
+
+# Local browser screenshots and caches
+*.png
+*.jpg
+*.jpeg
+dashboard/assets/_index_inline_*.js

@@ -1,0 +1,6 @@
+source,date,order_id,client_order_id,ticker,side,shares,status,order_type,paper_price,backtest_date,backtest_price,backtest_shares,diff_pct,diff_dollars,gap_group,gap_explanation
+bot_log,2026-11-27,1de4d663-4467-40e0-85a3-18f3a4f1d7d1,lv-9219fe0ff533fca57b1e2fca,GLD,sell,14,filled,market,333.06,,,,,,fills,Broker fills and cancellations differ from the replay's next-open simulated fills.
+bot_log,2026-11-23,8ce7bb19-3317-4210-a2b2-5e8797a90aa9,lv-c84b7b43f12125ace0c0c536,GLD,buy,309,filled,market,337.98,,,,,,fills,Broker fills and cancellations differ from the replay's next-open simulated fills.
+bot_log_queued,2026-11-19,lv-2047c6030c7979f810b92907,lv-2047c6030c7979f810b92907,GLD,buy,294,queued_not_sent,market_on_open,,,,,,,timing,"Paper decisions were queued for the next open, so fills land on a later session than the decision."
+alpaca_fill,2026-11-27,1de4d663-4467-40e0-85a3-18f3a4f1d7d1,lv-9219fe0ff533fca57b1e2fca,GLD,sell,14,filled,market,333.06,,,,,,fills,Broker fills and cancellations differ from the replay's next-open simulated fills.
+alpaca_fill,2026-11-23,8ce7bb19-3317-4210-a2b2-5e8797a90aa9,lv-c84b7b43f12125ace0c0c536,GLD,buy,309,filled,market,337.98,,,,,,fills,Broker fills and cancellations differ from the replay's next-open simulated fills.

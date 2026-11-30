@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/pages/strategy.css">
+</head>
+<body data-page="strategy">
+<aside class="rail"><a class="rail-brand" href="../index.html"><span>The Trading</span><strong>Desk</strong></a><nav class="rail-nav" aria-label="Dashboard sections"><a class="rail-link" href="../index.html"><span>Overview</span></a><a class="rail-link active" href="strategy.html" aria-current="page"><span>Strategy</span></a><a class="rail-link" href="asset_study.html"><span>Asset Study</span></a><a class="rail-link" href="backtester_checks.html"><span>Checks</span></a><a class="rail-link" href="backtest.html"><span>Backtest</span></a><a class="rail-link" href="live.html"><span>Live Bot</span></a><a class="rail-link" href="sleeves.html"><span>Sleeves</span></a><a class="rail-link" href="trades.html"><span>Trading Desk</span></a></nav><p class="rail-note">Paper account<br>Read-only</p></aside>
+<main class="page">
+
+<div class="page-head"><div><h1>Strategy</h1>
+  <p>The bot holds QQQ when the market trend is up and moves to GLD when it turns down. Two small dip buys can sit alongside that core.</p></div></div>
+
+<section class="section reveal" id="decision">
+  <div class="section-title"><h2>Decision tree</h2></div>
+  <div class="panel"><svg viewBox="0 0 900 280" class="chart strategy-chart" role="img" aria-label="Strategy decision tree">
+  <rect x="40" y="96" width="180" height="58" rx="3" class="node"/>
+  <text x="130" y="119" text-anchor="middle" class="node-title">SPY close</text>
+  <text x="130" y="138" text-anchor="middle" class="node-sub">versus 200-day line</text>
+  <line x1="220" y1="125" x2="300" y2="70" class="link"/>
+  <line x1="220" y1="125" x2="300" y2="180" class="link"/>
+  <text x="252" y="70" class="edge-label">above</text>
+  <text x="252" y="198" class="edge-label">below</text>
+  <rect x="300" y="41" width="180" height="58" rx="3" class="node accent"/>
+  <text x="390" y="64" text-anchor="middle" class="node-title">healthy</text>
+  <text x="390" y="83" text-anchor="middle" class="node-title">QQQ</text>
+  <rect x="300" y="151" width="180" height="58" rx="3" class="node accent"/>
+  <text x="390" y="174" text-anchor="middle" class="node-title">defensive</text>
+  <text x="390" y="193" text-anchor="middle" class="node-title">GLD</text>
+  <line x1="480" y1="70" x2="560" y2="125" class="link"/>
+  <line x1="480" y1="180" x2="560" y2="125" class="link"/>
+  <rect x="560" y="96" width="180" height="58" rx="3" class="node"/>
+  <text x="650" y="119" text-anchor="middle" class="node-title">Buy next open</text>
+  <text x="650" y="138" text-anchor="middle" class="node-sub">0.05% on each side</text>
+  <rect x="780" y="96" width="80" height="58" rx="3" class="node"/>
+  <text x="820" y="119" text-anchor="middle" class="node-title">Strategy</text>
+  <text x="820" y="138" text-anchor="middle" class="node-sub">100% held</text>
+  <line x1="740" y1="125" x2="780" y2="125" class="link"/>
+</svg></div>
+</section>
+
+<section class="section reveal" id="explanation">
+  <div class="section-title"><h2>Strategy map</h2></div>
+  <div class="panel"><svg viewBox="0 0 900 280" class="chart strategy-chart" role="img" aria-label="Strategy mind map">
+  <rect x="360" y="102" width="180" height="56" rx="3" class="node accent"/>
+  <text x="450" y="125" text-anchor="middle" class="node-title">SPY 200-day line</text>
+  <text x="450" y="144" text-anchor="middle" class="node-sub">close decides regime</text>
+  <line x1="360" y1="118" x2="230" y2="70" class="link"/>
+  <line x1="360" y1="142" x2="230" y2="190" class="link"/>
+  <rect x="80" y="42" width="150" height="56" rx="3" class="node"/>
+  <text x="155" y="65" text-anchor="middle" class="node-title">above</text>
+  <text x="155" y="84" text-anchor="middle" class="node-title">QQQ</text>
+  <rect x="80" y="162" width="150" height="56" rx="3" class="node"/>
+  <text x="155" y="185" text-anchor="middle" class="node-title">below</text>
+  <text x="155" y="204" text-anchor="middle" class="node-title">GLD</text>
+  <line x1="540" y1="118" x2="670" y2="70" class="link"/>
+  <line x1="540" y1="142" x2="670" y2="190" class="link"/>
+  <rect x="670" y="42" width="150" height="56" rx="3" class="node"/>
+  <text x="745" y="65" text-anchor="middle" class="node-title">healthy</text>
+  <text x="745" y="84" text-anchor="middle" class="node-sub">risk on</text>
+  <rect x="670" y="162" width="150" height="56" rx="3" class="node"/>
+  <text x="745" y="185" text-anchor="middle" class="node-title">defensive</text>
+  <text x="745" y="204" text-anchor="middle" class="node-sub">risk off</text>
+</svg></div>
+</section>
+
+<section class="section reveal" id="dip-buys">
+  <div class="section-title"><h2>Dip buys</h2></div>
+  <div class="split-even"><div class="panel-tight">
+  <h3>USO dip buy</h3>
+  <svg viewBox="0 0 360 110" class="chart" role="img" aria-label="USO dip buy rule">
+    <line x1="20" y1="55" x2="340" y2="55" class="baseline"/>
+    <circle cx="65" cy="55" r="5" class="point" data-tip="RSI(2) under 10 above the 200-day line"/>
+    <circle cx="190" cy="55" r="5" class="point" data-tip="Buy at the next open with 20% of equity"/>
+    <circle cx="315" cy="55" r="5" class="point" data-tip="Exit above the five-day average, after ten sessions, or at the stop"/>
+    <text x="65" y="36" text-anchor="middle" class="axis">entry</text>
+    <text x="190" y="36" text-anchor="middle" class="axis">size</text>
+    <text x="315" y="36" text-anchor="middle" class="axis">exit</text>
+  </svg>
+  <p class="note">dip buy · 20% · 8% stop</p>
+</div><div class="panel-tight">
+  <h3>QQQ dip buy</h3>
+  <svg viewBox="0 0 360 110" class="chart" role="img" aria-label="QQQ dip buy rule">
+    <line x1="20" y1="55" x2="340" y2="55" class="baseline"/>
+    <circle cx="65" cy="55" r="5" class="point" data-tip="RSI(2) under 10 above the 200-day line"/>
+    <circle cx="190" cy="55" r="5" class="point" data-tip="Buy at the next open with 20% of equity"/>
+    <circle cx="315" cy="55" r="5" class="point" data-tip="Exit above the five-day average, after ten sessions, or at the stop"/>
+    <text x="65" y="36" text-anchor="middle" class="axis">entry</text>
+    <text x="190" y="36" text-anchor="middle" class="axis">size</text>
+    <text x="315" y="36" text-anchor="middle" class="axis">exit</text>
+  </svg>
+  <p class="note">dip buy · 20% · 8% stop</p>
+</div></div>
+</section>
+
+</main>
+<script id="live-snapshot" type="application/json">{"ok":true,"generated_at":"2026-11-26T11:54:10.031179+00:00","market_open":false,"starting_balance":100000.0,"account":{"equity":96746.22,"cash":-4435.83,"buying_power":92310.39},"summary":{"realized_pnl":0,"unrealized_pnl":-6118.2,"pnl_vs_start":-3253.78,"daily_change":-9.27,"daily_baseline_date":"2026-11-25","daily_baseline_equity":96755.49},"positions":[{"symbol":"GLD","qty":309,"avg_entry_price":337.98,"bid":318.18,"last":0.0,"price":318.18,"unrealized_pnl":-6118.2}],"open_orders":[{"id":"1de4d663-4467-40e0-85a3-18f3a4f1d7d1","client_order_id":"lv-9219fe0ff533fca57b1e2fca","date":"2026-11-26","ticker":"GLD","side":"sell","shares":14,"price":null,"source":"broker fill","status":"accepted","type":"buy at the next open","broker_type":"market","realized_pnl":null}],"trades":[{"id":"lv-c84b7b43f12125ace0c0c536","client_order_id":"lv-c84b7b43f12125ace0c0c536","date":"2026-11-20","ticker":"GLD","side":"buy","shares":309,"price":null,"source":"bot signal","status":"Queued for next open","type":"buy at the next open","realized_pnl":null},{"id":"8ce7bb19-3317-4210-a2b2-5e8797a90aa9","client_order_id":"lv-c84b7b43f12125ace0c0c536","date":"2026-11-23","ticker":"GLD","side":"buy","shares":309,"price":337.98,"source":"broker fill","status":"filled","type":"buy at the next open","broker_type":"market","realized_pnl":null},{"id":"lv-9219fe0ff533fca57b1e2fca","client_order_id":"lv-9219fe0ff533fca57b1e2fca","date":"2026-11-25","ticker":"GLD","side":"sell","shares":14,"price":null,"source":"bot signal","status":"Queued for next open","type":"buy at the next open","realized_pnl":null},{"id":"1de4d663-4467-40e0-85a3-18f3a4f1d7d1","client_order_id":"lv-9219fe0ff533fca57b1e2fca","date":"2026-11-26","ticker":"GLD","side":"sell","shares":14,"price":null,"source":"broker fill","status":"accepted","type":"buy at the next open","broker_type":"market","realized_pnl":null}],"daily_pnl":[],"portfolio_history":[{"date":"2026-11-18","value":100000.0},{"date":"2026-11-19","value":100000.0},{"date":"2026-11-20","value":100000.0},{"date":"2026-11-23","value":98467.35},{"date":"2026-11-24","value":96128.22},{"date":"2026-11-25","value":96746.22},{"date":"2026-11-26","value":96746.22}],"tracked_positions":[{"ticker":"GLD","qty":309}],"warnings":[],"error":null}</script>
+<script src="../assets/dashboard.js" defer></script>
+</body>
+</html>

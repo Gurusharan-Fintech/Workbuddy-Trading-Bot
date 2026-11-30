@@ -1,0 +1,43 @@
+ticker,idea,keeps_going,snaps_back,holds_up,trend_gap,label_fit,training_return,trades,gate_profit,gate_trades,profit_factor,gate_profit_factor,neighbor_returns,gate_neighbors,gate_reached,locked_pending,locked_return,locked_trades,locked_profit_factor,survivor
+SPY,dip_buy,False,False,False,0.00217134,False,,,False,False,,False,,False,label_fit,False,,,,False
+SPY,breakout,False,False,False,0.00217134,False,,,False,False,,False,,False,label_fit,False,,,,False
+QQQ,dip_buy,False,True,False,0.00301498,True,0.007494,39.0,True,True,2.0856,True,"{""rsi_under_5"": 0.003349, ""rsi_under_15"": 0.006727, ""exit_above_3d"": 0.007037, ""exit_above_10d"": 0.007163}",True,locked_test,True,0.002949,26,1.514,True
+QQQ,breakout,False,True,False,0.00301498,False,,,False,False,,False,,False,label_fit,False,,,,False
+IWM,dip_buy,False,True,False,0.00188588,True,-0.005371,37.0,False,False,0.6551,False,,False,label_fit,False,,,,False
+IWM,breakout,False,True,False,0.00188588,False,,,False,False,,False,,False,label_fit,False,,,,False
+DIA,dip_buy,False,False,False,0.00139148,False,,,False,False,,False,,False,label_fit,False,,,,False
+DIA,breakout,False,False,False,0.00139148,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLK,dip_buy,False,True,False,0.00285455,True,0.003026,44.0,True,True,1.3155,True,"{""rsi_under_5"": 0.000204, ""rsi_under_15"": 0.006749, ""exit_above_3d"": 0.003826, ""exit_above_10d"": 0.004987}",True,locked_test,True,0.001077,21,1.1613,True
+XLK,breakout,False,True,False,0.00285455,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLF,dip_buy,False,False,False,0.00182278,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLF,breakout,False,False,False,0.00182278,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLE,dip_buy,False,False,True,2.281e-05,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLE,breakout,False,False,True,2.281e-05,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLV,dip_buy,False,False,False,0.00089031,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLV,breakout,False,False,False,0.00089031,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLY,dip_buy,True,False,False,0.002952,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLY,breakout,True,False,False,0.002952,True,0.003098,12.0,True,True,1.8317,True,"{""20d_high"": -0.003075, ""100d_high"": 0.00419}",False,label_fit,False,,,,False
+XLI,dip_buy,False,True,False,0.00159138,True,-0.004431,43.0,False,False,0.7762,False,,False,label_fit,False,,,,False
+XLI,breakout,False,True,False,0.00159138,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLP,dip_buy,False,False,False,0.00112593,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLP,breakout,False,False,False,0.00112593,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLU,dip_buy,True,False,False,0.0013303,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLU,breakout,True,False,False,0.0013303,True,-0.00351,15.0,False,False,0.509,False,,False,label_fit,False,,,,False
+XLB,dip_buy,False,True,False,0.00177407,True,-0.000676,39.0,False,False,0.9474,False,,False,label_fit,False,,,,False
+XLB,breakout,False,True,False,0.00177407,False,,,False,False,,False,,False,label_fit,False,,,,False
+XLRE,dip_buy,True,True,False,0.00217,True,-0.006856,29.0,False,False,0.4438,False,,False,label_fit,False,,,,False
+XLRE,breakout,True,True,False,0.00217,True,0.002639,10.0,True,True,3.0185,True,"{""20d_high"": -0.002856, ""100d_high"": -0.001945}",False,label_fit,False,,,,False
+TLT,dip_buy,False,False,False,0.00092475,False,,,False,False,,False,,False,label_fit,False,,,,False
+TLT,breakout,False,False,False,0.00092475,False,,,False,False,,False,,False,label_fit,False,,,,False
+IEF,dip_buy,True,False,False,0.00031338,False,,,False,False,,False,,False,label_fit,False,,,,False
+IEF,breakout,True,False,False,0.00031338,True,-0.003233,10.0,False,False,0.0,False,,False,label_fit,False,,,,False
+SHY,dip_buy,True,False,False,0.00012316,False,,,False,False,,False,,False,label_fit,False,,,,False
+SHY,breakout,True,False,False,0.00012316,True,-0.000352,10.0,False,False,0.6296,False,,False,label_fit,False,,,,False
+GLD,dip_buy,False,False,True,0.00039273,False,,,False,False,,False,,False,label_fit,False,,,,False
+GLD,breakout,False,False,True,0.00039273,False,,,False,False,,False,,False,label_fit,False,,,,False
+SLV,dip_buy,False,False,False,0.00092083,False,,,False,False,,False,,False,label_fit,False,,,,False
+SLV,breakout,False,False,False,0.00092083,False,,,False,False,,False,,False,label_fit,False,,,,False
+USO,dip_buy,True,True,True,-0.00044438,True,0.012199,28.0,True,True,1.7382,True,"{""rsi_under_5"": 0.009423, ""rsi_under_15"": 0.015441, ""exit_above_3d"": 0.012199, ""exit_above_10d"": 0.007549}",True,locked_test,True,0.009409,22,1.5926,True
+USO,breakout,True,True,True,-0.00044438,True,-0.00712,15.0,False,False,0.2585,False,,False,label_fit,False,,,,False
+DBC,dip_buy,True,True,True,-0.00022879,True,-0.000297,20.0,False,False,0.9652,False,,False,label_fit,False,,,,False
+DBC,breakout,True,True,True,-0.00022879,True,-0.005194,14.0,False,False,0.1605,False,,False,label_fit,False,,,,False

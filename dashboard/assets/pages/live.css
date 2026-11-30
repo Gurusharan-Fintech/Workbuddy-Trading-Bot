@@ -1,0 +1,28 @@
+/* Live Bot page only. Palette, type and radii come from assets/style.css. */
+
+/* Two columns, each a tight vertical stack. This puts Sleeve lifecycle
+   directly under Orders instead of below the taller Risk limits table. */
+body[data-page="live"] .live-column {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+body[data-page="live"] .live-grid .section {
+  margin-bottom: 0;
+}
+
+/* Rotation check is a quiet glass card directly under Sleeve lifecycle. */
+body[data-page="live"] .rotation-panel {
+  margin-top: 16px;
+  padding: 20px 32px;
+}
+
+body[data-page="live"] .rotation-panel h3 {
+  margin: 0 0 12px;
+  color: var(--orange-deep);
+}
+
+body[data-page="live"] .rotation-panel .metric-row:last-child {
+  border-bottom: 0;
+}

@@ -1,0 +1,4 @@
+{
+  "note": "Append-only record of bot lifecycle changes and queued rotations. Bot may write this file.",
+  "events": []
+}

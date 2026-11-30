@@ -1,0 +1,40 @@
+ClaudeTradingBotTick - Windows Task Scheduler reference
+========================================================
+
+Exact command used (run from any PowerShell window):
+
+schtasks.exe /Create /TN "ClaudeTradingBotTick" /XML "C:\Users\gurus\OneDrive\Documents\HKUST\Trading Bot\config\claude_trading_bot_tick.xml" /F
+
+The XML starts the task at 19:00 local time and repeats every 30 minutes.
+Its action is:
+
+  Program: C:\Users\gurus\OneDrive\Documents\HKUST\Trading Bot\.venv\Scripts\python.exe
+  Arguments: src\tick.py --real
+  Start in: C:\Users\gurus\OneDrive\Documents\HKUST\Trading Bot
+
+The tick script converts New York time internally and gates the evening and
+morning actions on a trading calendar. Task Scheduler itself repeats by local
+wall-clock time; the half-hour cadence covers all New York windows.
+
+Equivalent GUI steps:
+1. Open Task Scheduler (taskschd.msc).
+2. Choose Create Task, not Basic Task.
+3. General tab: name it ClaudeTradingBotTick. Select "Run only when user is logged on".
+4. Triggers tab: New. Begin the task On a schedule. Set Start to 19:00 local,
+   repeat task every 30 minutes, for duration Indefinite. Enabled.
+5. Actions tab: New. Action Start a program.
+   Program/script: C:\Users\gurus\OneDrive\Documents\HKUST\Trading Bot\.venv\Scripts\python.exe
+   Add arguments: src\tick.py --real
+   Start in: C:\Users\gurus\OneDrive\Documents\HKUST\Trading Bot
+6. Conditions tab: leave "Start only if AC power" unchecked if this is a laptop
+   that must run on battery during the New York evening.
+7. Settings tab: allow task to run on demand, stop if it runs longer than 30
+   minutes, and do not start a new instance if one is already running.
+8. Save. Sign in with the same Windows user when the machine is unattended.
+
+Keeping the machine awake:
+- Keep the machine plugged in and awake from 7:00pm to midnight New York time,
+  and from 9:30am to 10:00am New York time.
+- In Windows power settings, set "Sleep when plugged in" to Never, or enable
+  wake timers if the machine must sleep. Do this manually; the bot does not
+  change power settings.

@@ -1,0 +1,256 @@
+{
+  "method": {
+    "pick_window_years": 2,
+    "check_window_years": 1,
+    "min_trades": {
+      "dip_buy": 10,
+      "breakout": 4
+    },
+    "correlation_limit": 0.6,
+    "max_slots": 3,
+    "empty_slots_never_backfilled": true
+  },
+  "lineups": [
+    {
+      "quarter_end": "2024-03-31",
+      "as_of_used": "2024-03-31",
+      "picks": [
+        {
+          "idea": "breakout",
+          "ticker": "XLB",
+          "rank": 0.031736,
+          "check_return": 4.5e-05,
+          "check_max_drawdown": -0.001419,
+          "pick_return": 0.002602,
+          "pick_trades": 6,
+          "pick_profit_factor": 2.6083
+        }
+      ],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 12,
+        "pick_profit": 4,
+        "enough_trades": 4,
+        "profit_factor": 3,
+        "neighbors": 1,
+        "check_profit": 1
+      },
+      "empty_slots": 2
+    },
+    {
+      "quarter_end": "2024-06-30",
+      "as_of_used": "2024-06-30",
+      "picks": [
+        {
+          "idea": "dip_buy",
+          "ticker": "XLK",
+          "rank": 1.755046,
+          "check_return": 0.005584,
+          "check_max_drawdown": -0.003182,
+          "pick_return": 0.008543,
+          "pick_trades": 32,
+          "pick_profit_factor": 2.0443
+        }
+      ],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 9,
+        "pick_profit": 4,
+        "enough_trades": 4,
+        "profit_factor": 2,
+        "neighbors": 1,
+        "check_profit": 1
+      },
+      "empty_slots": 2
+    },
+    {
+      "quarter_end": "2024-09-30",
+      "as_of_used": "2024-09-30",
+      "picks": [
+        {
+          "idea": "dip_buy",
+          "ticker": "XLK",
+          "rank": 1.127217,
+          "check_return": 0.002748,
+          "check_max_drawdown": -0.002437,
+          "pick_return": 0.005649,
+          "pick_trades": 34,
+          "pick_profit_factor": 1.5563
+        }
+      ],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 9,
+        "pick_profit": 3,
+        "enough_trades": 3,
+        "profit_factor": 3,
+        "neighbors": 2,
+        "check_profit": 1
+      },
+      "empty_slots": 2
+    },
+    {
+      "quarter_end": "2024-12-31",
+      "as_of_used": "2024-12-31",
+      "picks": [],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 9,
+        "pick_profit": 3,
+        "enough_trades": 3,
+        "profit_factor": 2,
+        "neighbors": 1,
+        "check_profit": 0
+      },
+      "empty_slots": 3
+    },
+    {
+      "quarter_end": "2025-03-31",
+      "as_of_used": "2025-03-31",
+      "picks": [
+        {
+          "idea": "dip_buy",
+          "ticker": "XLK",
+          "rank": 0.282311,
+          "check_return": 0.001421,
+          "check_max_drawdown": -0.005035,
+          "pick_return": 0.004037,
+          "pick_trades": 39,
+          "pick_profit_factor": 1.4113
+        }
+      ],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 9,
+        "pick_profit": 4,
+        "enough_trades": 4,
+        "profit_factor": 4,
+        "neighbors": 1,
+        "check_profit": 1
+      },
+      "empty_slots": 2
+    },
+    {
+      "quarter_end": "2025-06-30",
+      "as_of_used": "2025-06-30",
+      "picks": [],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 11,
+        "pick_profit": 3,
+        "enough_trades": 3,
+        "profit_factor": 1,
+        "neighbors": 0,
+        "check_profit": 0
+      },
+      "empty_slots": 3
+    },
+    {
+      "quarter_end": "2025-09-30",
+      "as_of_used": "2025-09-30",
+      "picks": [],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 6,
+        "pick_profit": 2,
+        "enough_trades": 2,
+        "profit_factor": 1,
+        "neighbors": 0,
+        "check_profit": 0
+      },
+      "empty_slots": 3
+    },
+    {
+      "quarter_end": "2025-12-31",
+      "as_of_used": "2025-12-31",
+      "picks": [],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 5,
+        "pick_profit": 1,
+        "enough_trades": 1,
+        "profit_factor": 1,
+        "neighbors": 0,
+        "check_profit": 0
+      },
+      "empty_slots": 3
+    },
+    {
+      "quarter_end": "2026-03-31",
+      "as_of_used": "2026-03-31",
+      "picks": [],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 7,
+        "pick_profit": 4,
+        "enough_trades": 4,
+        "profit_factor": 2,
+        "neighbors": 0,
+        "check_profit": 0
+      },
+      "empty_slots": 3
+    },
+    {
+      "quarter_end": "2026-06-30",
+      "as_of_used": "2026-06-30",
+      "picks": [
+        {
+          "idea": "breakout",
+          "ticker": "SLV",
+          "rank": 0.802828,
+          "check_return": 0.002522,
+          "check_max_drawdown": -0.003141,
+          "pick_return": 0.002781,
+          "pick_trades": 8,
+          "pick_profit_factor": 6.5625
+        }
+      ],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 11,
+        "pick_profit": 5,
+        "enough_trades": 5,
+        "profit_factor": 4,
+        "neighbors": 2,
+        "check_profit": 1
+      },
+      "empty_slots": 2
+    },
+    {
+      "quarter_end": "2026-09-30",
+      "as_of_used": "2026-09-30",
+      "picks": [
+        {
+          "idea": "breakout",
+          "ticker": "SLV",
+          "rank": 0.834749,
+          "check_return": 0.002622,
+          "check_max_drawdown": -0.003141,
+          "pick_return": 0.002882,
+          "pick_trades": 7,
+          "pick_profit_factor": 8.2031
+        },
+        {
+          "idea": "breakout",
+          "ticker": "XLK",
+          "rank": 0.286174,
+          "check_return": 0.000377,
+          "check_max_drawdown": -0.001317,
+          "pick_return": 0.003523,
+          "pick_trades": 8,
+          "pick_profit_factor": 3.1777
+        }
+      ],
+      "gate_counts": {
+        "pairs": 42,
+        "label_fit": 9,
+        "pick_profit": 5,
+        "enough_trades": 5,
+        "profit_factor": 4,
+        "neighbors": 3,
+        "check_profit": 2
+      },
+      "empty_slots": 1
+    }
+  ]
+}

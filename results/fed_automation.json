@@ -1,0 +1,11 @@
+{
+  "id": "2cf0fecd-cb50-4c0d-8eeb-f29130b31ada",
+  "name": "Fed Statement Check",
+  "status": "ACTIVE",
+  "scheduleType": "recurring",
+  "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,TH,FR,SA;BYHOUR=6;BYMINUTE=0",
+  "nextRunLocal": "2026-11-20 06:00:00 CST",
+  "nextRunEasternApprox": "2026-11-19 17:00:00 EST",
+  "cwd": "C:/Users/gurus/OneDrive/Documents/HKUST/Trading Bot",
+  "skill": ".workbuddy-ai/skills/fed-check/SKILL.md"
+}

@@ -1,0 +1,25 @@
+{
+  "registered_before_running": true,
+  "random_seed": 42,
+  "guard_sample_dates": 30,
+  "fake_bars": 300,
+  "flag_every": 5,
+  "checks": {
+    "planted_edge": {
+      "mean_trade_min": 0.006,
+      "mean_trade_max": 0.012,
+      "min_trades": 20
+    },
+    "pure_noise": {
+      "mean_trade_min": -0.005,
+      "mean_trade_max": 0.005,
+      "min_trades": 20
+    },
+    "cheating_signal": {
+      "guard_must_abort": true
+    },
+    "real_trend_switch": {
+      "guard_must_pass": true
+    }
+  }
+}
