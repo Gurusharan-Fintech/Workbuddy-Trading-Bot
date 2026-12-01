@@ -886,6 +886,13 @@ def live_endpoint_check() -> dict:
 
 
 def main() -> None:
+    original_send_alert = lb.send_alert
+
+    def no_alert(message: str, telegram: bool = True) -> dict:
+        return {"message": message, "telegram": {"configured": False, "sent": False}}
+
+    lb.send_alert = no_alert
+
     trading_client = lb.client()
     study_frames = lb.load_frames(lb.STUDY_PRICES)
     bot_frames, source = lb.download_live_prices("2026-11-18", write=False)
@@ -993,6 +1000,7 @@ def main() -> None:
         print(row["check"], row["status"], row["detail"][:200])
     print(f"test order: {json.dumps(test_order_result)}")
     print(f"next-open orders: {len(next_day['queued_orders'])}")
+    lb.send_alert = original_send_alert
     if any(row["status"] == "FAIL" for row in rows):
         raise SystemExit(1)
 
