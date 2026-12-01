@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated_at": "2026-12-01T18:09:51.732602+00:00",
+  "generated_at": "2026-12-01T18:10:59.792138+00:00",
   "market_open": true,
   "starting_balance": 100000.0,
   "account": {
@@ -21,7 +21,7 @@
       "symbol": "GLD",
       "qty": 295,
       "avg_entry_price": 337.98,
-      "bid": 329.9,
+      "bid": 329.91,
       "last": 329.92,
       "price": 329.92,
       "unrealized_pnl": -2377.7
@@ -135,7 +135,7 @@
     }
   ],
   "bot": {
-    "ny_time": "2026-12-01T13:09:54.408795-05:00",
+    "ny_time": "2026-12-01T13:11:02.554161-05:00",
     "trading_gate": "closed",
     "market_open": true,
     "paper_account": true,
