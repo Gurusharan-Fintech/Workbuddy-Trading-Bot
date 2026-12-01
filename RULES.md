@@ -14,6 +14,7 @@ These are the lines to change for a different market. Every prompt reads them fr
 - Sleeve tickers: every study ticker except the cash ticker and the ones never traded.
 - Cost: 0.05% of the traded value on every buy and every sell.
 - Starting money: $100,000.
+- Live size buffer: 5%. Live orders are sized on 95% of min(equity, $100,000) so a gap-up open cannot push the fill above the account ceiling.
 
 ## Operating rules
 - Never open, print, echo, log, or summarize the .env file or any secret in it. Only report whether each key is present (True/False).

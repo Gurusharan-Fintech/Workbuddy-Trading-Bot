@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "config"))
 import live_bot as lb  # noqa: E402
 import lifecycle as lc  # noqa: E402
+import settings as S  # noqa: E402
 import tick as tick_mod  # noqa: E402
 from signals import make_breakout_signals, make_dip_signals, trend_switch_signals  # noqa: E402
 
@@ -770,6 +771,27 @@ def buying_power_cap_check() -> dict:
     }
 
 
+def gap_up_sizing_check() -> dict:
+    """A gap-up fill must stay inside the $100,000 live account ceiling."""
+    date = pd.Timestamp("2026-11-19")
+    frames = {"close": pd.DataFrame({"GLD": [323.0]}, index=[date])}
+    targets = {"core_target": "GLD", "sleeves": []}
+    snapshot = {
+        "equity": 100000.0, "cash": 100000.0, "buying_power": 100000.0,
+        "borrowing_allowed": False, "positions": {},
+    }
+    state = {"holdings": {}, "placed_order_ids": []}
+    orders = lb.desired_orders(targets, frames, snapshot, state, "2026-11-19")
+    qty = sum(order["qty"] for order in orders if order["side"] == "buy")
+    filled_notional = qty * 337.98
+    return {
+        "orders": [(o["ticker"], o["qty"], o["ref_price"]) for o in orders],
+        "qty": qty, "filled_notional": round(filled_notional, 2),
+        "buffer": S.LIVE_SIZING_BUFFER,
+        "pass": qty <= 294 and filled_notional <= 100000.01,
+    }
+
+
 def negative_cash_abort_check() -> dict:
     """An order set that would make cash negative must fail risk checks."""
     order = {
@@ -894,6 +916,7 @@ def main() -> None:
     morning_sell = morning_sell_fill_check()
     capital_cap = capital_cap_check()
     buying_power_cap = buying_power_cap_check()
+    gap_up = gap_up_sizing_check()
     negative_cash = negative_cash_abort_check()
     aborted_log = aborted_log_check()
     duplicate_stop = duplicate_stop_id_check()
@@ -920,6 +943,7 @@ def main() -> None:
         ("morning_sell_fill_updates_holdings", morning_sell["pass"], json.dumps(morning_sell)),
         ("capital_cap_core_plus_sleeves", capital_cap["pass"], json.dumps(capital_cap)),
         ("buying_power_cannot_exceed_cap", buying_power_cap["pass"], json.dumps(buying_power_cap)),
+        ("gap_up_fill_stays_under_cap", gap_up["pass"], json.dumps(gap_up)),
         ("negative_cash_aborts_orders", negative_cash["pass"], json.dumps(negative_cash)),
         ("aborted_runs_write_log", aborted_log["pass"], json.dumps(aborted_log)),
         ("duplicate_stop_ids_rejected", duplicate_stop["pass"], json.dumps(duplicate_stop)),

@@ -670,6 +670,7 @@ def desired_orders(
     if end not in close.index:
         end = close.index[close.index <= end][-1]
     cap = investable_capital(snapshot)
+    sizing_cap = cap * float(S.LIVE_SIZING_BUFFER)
     limits = limits or {}
     sell_all = bool(limits.get("sell_all_active", False))
     pause = bool(limits.get("pause_active", False))
@@ -709,7 +710,7 @@ def desired_orders(
     if not sell_all:
         core_ticker = targets.get("core_target")
         if core_ticker and core_ticker in price_at:
-            add(core_ticker, "core", whole_shares(cap, price_at[core_ticker]),
+            add(core_ticker, "core", whole_shares(sizing_cap, price_at[core_ticker]),
                 price_at[core_ticker], None)
 
         sleeve_notional = 0.0
@@ -717,7 +718,7 @@ def desired_orders(
             ticker = sleeve["ticker"]
             if ticker not in price_at:
                 continue
-            wanted_qty = whole_shares(cap * sleeve["size"], price_at[ticker])
+            wanted_qty = whole_shares(sizing_cap * sleeve["size"], price_at[ticker])
             held = current.get(ticker, 0)
             if sleeve["state"] != "long":
                 continue
@@ -730,12 +731,12 @@ def desired_orders(
 
         # The live cap is always binding. Sleeves are fitted first, then the
         # core is reduced so sleeve exposure is funded by a smaller core.
-        if sleeve_notional > cap:
+        if sleeve_notional > sizing_cap:
             for ticker, item in sorted(
                 [(key, value) for key, value in wanted.items() if "core" not in value["sleeves"]],
                 key=lambda pair: pair[0],
             ):
-                if sleeve_notional <= cap:
+                if sleeve_notional <= sizing_cap:
                     break
                 remove = min(
                     item["qty"],
@@ -746,7 +747,7 @@ def desired_orders(
                 if item["qty"] <= 0:
                     del wanted[ticker]
         core_reduced = False
-        core_limit = max(0.0, cap - sleeve_notional)
+        core_limit = max(0.0, sizing_cap - sleeve_notional)
         for ticker, item in list(wanted.items()):
             if "core" in item["sleeves"]:
                 reduced = min(item["qty"], whole_shares(core_limit, item["price"]))
@@ -814,6 +815,8 @@ def desired_orders(
     orders = _reduce_buy_orders_for_capital(orders, current, price_at, snapshot, cap)
     limits["capital_cap"] = round(cap, 2)
     limits["investable_capital"] = round(cap, 2)
+    limits["sizing_buffer"] = float(S.LIVE_SIZING_BUFFER)
+    limits["sizing_cap"] = round(sizing_cap, 2)
     return orders
 
 

@@ -48,6 +48,7 @@ SLEEVE_TICKERS = [
 # --- Cost / capital --------------------------------------------------------
 COST_RATE = 0.0005               # 0.05% of traded value on every buy and sell
 STARTING_CAPITAL = 100_000.0
+LIVE_SIZING_BUFFER = 0.95        # live orders sized on 95% of the live cap
 
 # --- Execution convention --------------------------------------------------
 DECIDE_AT = "close"

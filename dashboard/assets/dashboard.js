@@ -575,7 +575,7 @@
       var response = await fetch(API, {cache:'no-store'}); if (!response.ok) throw new Error('HTTP ' + response.status);
       var payload = await response.json(); paint(payload, payload.ok ? (open ? 'LIVE' : 'DELAYED') : 'DELAYED');
     } catch (error) { paint(snapshot(), 'OFFLINE'); }
-    timer = setTimeout(poll, page === 'trades' ? (open ? 15000 : 30000) : 30000);
+    timer = setTimeout(poll, page === 'trades' ? (open ? 5000 : 10000) : 10000);
   }
 
   function initWidgetTabs() {
