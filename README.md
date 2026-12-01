@@ -107,10 +107,9 @@ position. Pages poll every 10 seconds. Trading Desk polls every 5 seconds
 while the New York market is open and every 10 seconds otherwise; pages use
 their embedded static snapshot when the service is absent.
 
-For the public read-only dashboard, `src/publish_public_snapshot.py` copies the
-local API payload into `docs/live_data.json` and commits it when the payload
-changes. This keeps the hosted pages live through a public snapshot. It never
-touches broker write endpoints.
+For the public read-only dashboard, a GitHub Action refreshes
+`docs/live_data.json` from the Alpaca paper account every five minutes. The
+browser never receives broker credentials and cannot place or cancel orders.
 
 ## Weekly human routine
 
