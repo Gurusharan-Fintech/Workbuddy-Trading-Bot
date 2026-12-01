@@ -196,16 +196,26 @@ def latest_prices(positions: list[Any]) -> tuple[dict[str, dict], list[str]]:
             StockLatestQuoteRequest(symbol_or_symbols=symbols)
         )
     except Exception as exc:
-        return {}, [f"latest quote unavailable: {type(exc).__name__}"]
+        quotes = {}
+    broker_prices = {
+        str(position.symbol): float(getattr(position, "current_price", 0) or 0)
+        for position in positions
+    }
     prices: dict[str, dict] = {}
     problems: list[str] = []
     for symbol in symbols:
         quote = quotes.get(symbol) if isinstance(quotes, dict) else None
         bid = float(getattr(quote, "bid_price", 0) or 0) if quote else 0.0
         last = float(getattr(quote, "last_price", 0) or 0) if quote else 0.0
-        if bid <= 0 and last <= 0:
-            problems.append(f"{symbol}: zero bid and last")
-        prices[symbol] = {"bid": bid, "last": last, "price": bid if bid > 0 else last}
+        quote_price = bid if bid > 0 else last
+        broker_price = broker_prices.get(symbol, 0.0)
+        if quote_price <= 0 and broker_price <= 0:
+            problems.append(f"{symbol}: no quote or broker price")
+        prices[symbol] = {
+            "bid": bid if bid > 0 else broker_price,
+            "last": last if last > 0 else broker_price,
+            "price": broker_price if broker_price > 0 else quote_price,
+        }
     return prices, problems
 
 

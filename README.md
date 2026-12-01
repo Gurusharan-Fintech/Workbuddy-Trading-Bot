@@ -103,9 +103,14 @@ no-console launcher removes that failure mode.
 
 The service listens only on `http://127.0.0.1:8765/api`, reads broker data and
 quotes only, and never places, cancels, replaces, or modifies an order or
-position. Pages poll every 30 seconds. Trading Desk polls every 15 seconds
-while the New York market is open and every 30 seconds otherwise; pages use
+position. Pages poll every 10 seconds. Trading Desk polls every 5 seconds
+while the New York market is open and every 10 seconds otherwise; pages use
 their embedded static snapshot when the service is absent.
+
+For the public read-only dashboard, `src/publish_public_snapshot.py` copies the
+local API payload into `docs/live_data.json` and commits it when the payload
+changes. This keeps the hosted pages live through a public snapshot. It never
+touches broker write endpoints.
 
 ## Weekly human routine
 

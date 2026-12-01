@@ -4,7 +4,7 @@
   'use strict';
   document.documentElement.classList.add('js');
 
-  var API = 'https://raw.githubusercontent.com/Gurusharan-Fintech/Workbuddy-Trading-Bot/main/docs/live_data.json?v=20261201f';
+  var API = 'https://raw.githubusercontent.com/Gurusharan-Fintech/Workbuddy-Trading-Bot/main/docs/live_data.json';
   var HOLIDAYS = new Set([
     '2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25',
     '2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25',
@@ -605,7 +605,7 @@
   async function poll() {
     var page = document.body.getAttribute('data-page') || ''; var open = marketOpen();
     try {
-      var response = await fetch(API, {cache:'no-store'}); if (!response.ok) throw new Error('HTTP ' + response.status);
+      var response = await fetch(API + '?t=' + Date.now(), {cache:'no-store'}); if (!response.ok) throw new Error('HTTP ' + response.status);
       var payload = await response.json(); paint(payload, payload.ok ? (open ? 'LIVE' : 'DELAYED') : 'DELAYED');
     } catch (error) { paint(snapshot(), 'OFFLINE'); }
     timer = setTimeout(poll, page === 'trades' ? (open ? 5000 : 10000) : 10000);
