@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "generated_at": "2026-12-01T16:03:36.122125+00:00",
+  "generated_at": "2026-12-01T16:04:43.875227+00:00",
   "market_open": true,
   "starting_balance": 100000.0,
   "account": {
-    "equity": 97559.2,
+    "equity": 97514.95,
     "cash": 226.9,
-    "buying_power": 97786.1
+    "buying_power": 97741.85
   },
   "summary": {
     "realized_pnl": -68.88,
-    "unrealized_pnl": -2371.8,
-    "pnl_vs_start": -2440.8,
-    "daily_change": -675.55,
+    "unrealized_pnl": -2416.05,
+    "pnl_vs_start": -2485.05,
+    "daily_change": -719.8,
     "daily_baseline_date": "2026-11-30",
     "daily_baseline_equity": 98234.75
   },
@@ -21,10 +21,10 @@
       "symbol": "GLD",
       "qty": 295,
       "avg_entry_price": 337.98,
-      "bid": 329.89,
-      "last": 329.94,
-      "price": 329.94,
-      "unrealized_pnl": -2371.8
+      "bid": 329.78,
+      "last": 329.79,
+      "price": 329.79,
+      "unrealized_pnl": -2416.05
     }
   ],
   "open_orders": [],
@@ -125,7 +125,7 @@
     },
     {
       "date": "2026-12-01",
-      "value": 97559.2
+      "value": 97514.95
     }
   ],
   "tracked_positions": [
@@ -135,7 +135,7 @@
     }
   ],
   "bot": {
-    "ny_time": "2026-12-01T11:03:38.889165-05:00",
+    "ny_time": "2026-12-01T11:04:46.613457-05:00",
     "trading_gate": "closed",
     "market_open": true,
     "paper_account": true,
