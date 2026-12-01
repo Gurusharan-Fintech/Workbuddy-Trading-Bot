@@ -2,8 +2,7 @@
 
 Public repository: https://github.com/Gurusharan-Fintech/Workbuddy-Trading-Bot
 
-Live read-only paper dashboard: https://gurusharan-fintech.github.io/Workbuddy-Trading-Bot/
-
+Live read-only paper dashboard: https://wbapp-xslqsvtgunxbngwmfzmb3a.apps.workbuddy.host/?sharecode=D5TKTKDH6Y
 The public dashboard is the full read-only dashboard, built from
 `docs/index.html` and `docs/sections/`. It has the same eight pages as the local
 dashboard: Overview, Strategy, Asset Study, Checks, Backtest, Live Bot, Sleeves,
