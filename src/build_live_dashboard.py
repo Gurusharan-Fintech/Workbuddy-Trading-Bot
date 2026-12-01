@@ -10,6 +10,10 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def slug(text: str) -> str:
+    return text.lower().replace(" ", "-")
 sys.path.insert(0, str(ROOT / "src"))
 import dashboard_shell  # noqa: E402
 import live_bot as lb  # noqa: E402
@@ -133,7 +137,7 @@ def main() -> None:
         ("Borrowing stop", bool(state.get("borrowing_stop_active", False))),
     ]
     active_rows = "".join(
-        f'<div class="metric-row"><strong>{esc(name)}</strong><span>{"active" if value else "clear"}</span></div>'
+        f'<div class="metric-row"><strong>{esc(name)}</strong><span data-live="{slug(name)}">{"active" if value else "clear"}</span></div>'
         for name, value in active
     )
 
@@ -152,14 +156,14 @@ def main() -> None:
 </div>
 
 <section class="section reveal" id="bot-status">
-  <div class="section-title"><h2>Bot status</h2><p>New York time {esc(gate.get('ny_time', 'unknown')[:16])}</p></div>
+  <div class="section-title"><h2>Bot status</h2><p>New York time <span data-live="ny-time">{esc(gate.get("ny_time", "unknown")[:16])}</span></p></div>
   <div class="split">
     <div class="panel"><div class="metric-list">
-      <div class="metric-row"><strong>Trading gate</strong><span>{esc(gate_label)}</span></div>
-      <div class="metric-row"><strong>Paper account</strong><span>{'yes' if gate.get('paper') else 'no'}</span></div>
-      <div class="metric-row"><strong>Last evening run</strong><span>{esc(state.get('last_evening_run_date', 'none'))}</span></div>
-      <div class="metric-row"><strong>Broker open orders</strong><span>{len(broker_orders)}</span></div>
-      <div class="metric-row"><strong>Saved dry-run orders</strong><span>{len(queued.get('queued_orders', []))} not sent</span></div>
+      <div class="metric-row"><strong>Trading gate</strong><span data-live="trading-gate">{esc(gate_label)}</span></div>
+      <div class="metric-row"><strong>Paper account</strong><span data-live="paper-account">{"yes" if gate.get("paper") else "no"}</span></div>
+      <div class="metric-row"><strong>Last evening run</strong><span data-live="last-evening-run">{esc(state.get("last_evening_run_date", "none"))}</span></div>
+      <div class="metric-row"><strong>Broker open orders</strong><span data-live="broker-open-orders">{len(broker_orders)}</span></div>
+      <div class="metric-row"><strong>Saved dry-run orders</strong><span data-live="saved-dry-run-orders">{len(queued.get("queued_orders", []))} not sent</span></div>
     </div></div>
     <div class="panel">{active_rows}</div>
   </div>
@@ -184,7 +188,7 @@ def main() -> None:
   <p class="panel-note">Dry run only. These orders were not sent to the broker.</p>
 </section>
 
-<section class="section reveal" id="risk-limits">
+<section class="section reveal" id="sleeve-lifecycle">
   <div class="section-title"><h2>Sleeve lifecycle</h2></div>
   <div class="panel"><table class="sortable">
   <thead><tr><th>Sleeve</th><th>Status</th><th class="num">Drawdown</th><th class="num">Kill line</th></tr></thead>
@@ -199,7 +203,7 @@ def main() -> None:
 </div>
 
 <div class="live-column">
-<section class="section reveal" id="sleeve-lifecycle">
+<section class="section reveal" id="risk-limits">
   <div class="section-title"><h2>Risk limits</h2></div>
   <div class="panel"><table class="sortable">
   <thead><tr><th>Scenario</th><th class="num">Orders</th><th>Result</th><th>Pause</th></tr></thead>

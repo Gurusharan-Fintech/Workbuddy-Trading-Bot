@@ -4,7 +4,7 @@
   'use strict';
   document.documentElement.classList.add('js');
 
-  var API = 'https://raw.githubusercontent.com/Gurusharan-Fintech/Workbuddy-Trading-Bot/main/docs/live_data.json?v=20261201d';
+  var API = 'https://raw.githubusercontent.com/Gurusharan-Fintech/Workbuddy-Trading-Bot/main/docs/live_data.json?v=20261201e';
   var HOLIDAYS = new Set([
     '2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25',
     '2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25',
@@ -558,6 +558,19 @@
     setLiveText('pnl', money(pnl), signClass(pnl));
     setLiveText('daily-change', money(daily), signClass(daily));
     setLiveText('unrealized', money(unrealized), signClass(unrealized));
+    var bot = payload.bot || {};
+    if (bot.ny_time) {
+      setLiveText('ny-time', String(bot.ny_time).slice(0, 16).replace('T', ' '));
+      setLiveText('trading-gate', bot.trading_gate || 'closed');
+      setLiveText('paper-account', bot.paper_account ? 'yes' : 'no');
+      setLiveText('last-evening-run', bot.last_evening_run || 'none');
+      setLiveText('last-morning-run', bot.last_morning_run || 'none');
+      setLiveText('broker-open-orders', String(bot.broker_open_orders || 0));
+      setLiveText('saved-dry-run-orders', String(bot.saved_dry_run_orders || 0) + ' not sent');
+      setLiveText('pause-file', bot.pause_file ? 'active' : 'clear');
+      setLiveText('sell-everything', bot.sell_everything ? 'active' : 'clear');
+      setLiveText('borrowing-stop', bot.borrowing_stop ? 'active' : 'clear');
+    }
     renderPositions(payload); renderOpenOrders(payload); renderMeters(payload); renderPortfolio(payload);
     var status = document.getElementById('live-status'); if (!status) return;
     status.textContent = state; status.className = 'live-status ' + state.toLowerCase();

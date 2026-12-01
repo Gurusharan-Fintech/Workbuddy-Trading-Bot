@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "generated_at": "2026-12-01T11:12:37.405042+00:00",
+  "generated_at": "2026-12-01T12:35:33.536011+00:00",
   "market_open": false,
   "starting_balance": 100000.0,
   "account": {
-    "equity": 99143.35,
+    "equity": 99366.08,
     "cash": 226.9,
-    "buying_power": 99370.25
+    "buying_power": 99592.98
   },
   "summary": {
     "realized_pnl": -68.88,
     "unrealized_pnl": -3953.0,
-    "pnl_vs_start": -856.65,
-    "daily_change": 908.6,
+    "pnl_vs_start": -633.92,
+    "daily_change": 1131.33,
     "daily_baseline_date": "2026-11-30",
     "daily_baseline_equity": 98234.75
   },
@@ -125,7 +125,7 @@
     },
     {
       "date": "2026-12-01",
-      "value": 99143.35
+      "value": 99366.08
     }
   ],
   "tracked_positions": [
@@ -134,6 +134,18 @@
       "qty": 295
     }
   ],
+  "bot": {
+    "ny_time": "2026-12-01T07:35:37.337377-05:00",
+    "trading_gate": "closed",
+    "paper_account": true,
+    "last_evening_run": "2026-11-30",
+    "last_morning_run": "2026-11-30",
+    "broker_open_orders": 0,
+    "saved_dry_run_orders": 1,
+    "pause_file": false,
+    "sell_everything": false,
+    "borrowing_stop": false
+  },
   "warnings": [],
   "error": null
 }

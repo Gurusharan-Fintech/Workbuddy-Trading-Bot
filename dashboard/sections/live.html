@@ -20,13 +20,13 @@
   <div class="section-title"><h2>Bot status</h2><p>New York time 2026-11-30T09:24</p></div>
   <div class="split">
     <div class="panel"><div class="metric-list">
-      <div class="metric-row"><strong>Trading gate</strong><span>closed</span></div>
-      <div class="metric-row"><strong>Paper account</strong><span>yes</span></div>
-      <div class="metric-row"><strong>Last evening run</strong><span>2026-11-27</span></div>
-      <div class="metric-row"><strong>Broker open orders</strong><span>0</span></div>
-      <div class="metric-row"><strong>Saved dry-run orders</strong><span>0 not sent</span></div>
+      <div class="metric-row"><strong>Trading gate</strong><span data-live="trading-gate">closed</span></div>
+      <div class="metric-row"><strong>Paper account</strong><span data-live="paper-account">yes</span></div>
+      <div class="metric-row"><strong>Last evening run</strong><span data-live="last-evening-run">2026-11-27</span></div>
+      <div class="metric-row"><strong>Broker open orders</strong><span data-live="broker-open-orders">0</span></div>
+      <div class="metric-row"><strong>Saved dry-run orders</strong><span data-live="saved-dry-run-orders">0 not sent</span></div>
     </div></div>
-    <div class="panel"><div class="metric-row"><strong>Pause file</strong><span>clear</span></div><div class="metric-row"><strong>Sell everything</strong><span>clear</span></div><div class="metric-row"><strong>Borrowing stop</strong><span>clear</span></div></div>
+    <div class="panel"><div class="metric-row"><strong>Pause file</strong><span data-live="pause-file">clear</span></div><div class="metric-row"><strong>Sell everything</strong><span data-live="sell-everything">clear</span></div><div class="metric-row"><strong>Borrowing stop</strong><span data-live="borrowing-stop">clear</span></div></div>
   </div>
 </section>
 
@@ -49,7 +49,7 @@
   <p class="panel-note">Dry run only. These orders were not sent to the broker.</p>
 </section>
 
-<section class="section reveal" id="risk-limits">
+<section class="section reveal" id="sleeve-lifecycle">
   <div class="section-title"><h2>Sleeve lifecycle</h2></div>
   <div class="panel"><table class="sortable">
   <thead><tr><th>Sleeve</th><th>Status</th><th class="num">Drawdown</th><th class="num">Kill line</th></tr></thead>
@@ -64,7 +64,7 @@
 </div>
 
 <div class="live-column">
-<section class="section reveal" id="sleeve-lifecycle">
+<section class="section reveal" id="risk-limits">
   <div class="section-title"><h2>Risk limits</h2></div>
   <div class="panel"><table class="sortable">
   <thead><tr><th>Scenario</th><th class="num">Orders</th><th>Result</th><th>Pause</th></tr></thead>

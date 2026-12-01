@@ -260,6 +260,25 @@ def previous_session_close(client: Any) -> tuple[str | None, float | None]:
         return None, None
 
 
+def bot_status_payload(open_order_count: int) -> dict:
+    """Current bot gate and control state for the Live Bot page."""
+    now = datetime.now(ZoneInfo("America/New_York"))
+    state = load_json(ROOT / "config" / "state.json")
+    queued = load_json(ROOT / "results" / "live_next_orders.json")
+    return {
+        "ny_time": now.isoformat(),
+        "trading_gate": "open" if market_open_now() else "closed",
+        "paper_account": True,
+        "last_evening_run": str(state.get("last_evening_run_date", "none")),
+        "last_morning_run": str(state.get("last_morning_run_date", "none")),
+        "broker_open_orders": open_order_count,
+        "saved_dry_run_orders": len(queued.get("queued_orders", [])),
+        "pause_file": (ROOT / "config" / "pause.flag").exists(),
+        "sell_everything": (ROOT / "config" / "sell_everything.flag").exists(),
+        "borrowing_stop": bool(state.get("borrowing_stop_active", False)),
+    }
+
+
 def collect_payload() -> dict:
     generated_at = iso_now()
     base = {
@@ -278,6 +297,7 @@ def collect_payload() -> dict:
         "daily_pnl": [],
         "portfolio_history": [],
         "tracked_positions": [],
+        "bot": bot_status_payload(0),
         "warnings": [],
         "error": None,
     }
@@ -382,6 +402,7 @@ def collect_payload() -> dict:
                 ],
                 "portfolio_history": history,
                 "tracked_positions": tracked_rows,
+                "bot": bot_status_payload(len(open_rows)),
                 "warnings": warnings,
             }
         )
