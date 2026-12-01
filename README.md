@@ -1,23 +1,11 @@
-# Trading Bot
+# SWITCHBACK
+
+Live read-only paper dashboard: https://wbapp-xslqsvtgunxbngwmfzmb3a.apps.workbuddy.host/?sharecode=D5TKTKDH6Y
 
 Public repository: https://github.com/Gurusharan-Fintech/Workbuddy-Trading-Bot
 
-Live read-only paper dashboard: https://wbapp-xslqsvtgunxbngwmfzmb3a.apps.workbuddy.host/?sharecode=D5TKTKDH6Y
-The public dashboard is the full read-only dashboard, built from
-`docs/index.html` and `docs/sections/`. It has the same eight pages as the local
-dashboard: Overview, Strategy, Asset Study, Checks, Backtest, Live Bot, Sleeves,
-and Trading Desk. A scheduled GitHub Action writes `docs/live_data.json` from
-the Alpaca paper account every 15 minutes. The browser receives only that
-sanitized snapshot. It never receives broker credentials and contains no form,
-broker write endpoint, order placement path, or order cancellation path.
-
-Add `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` as GitHub Actions Secrets, then run
-the **Update public paper account snapshot** workflow once to start the public
-feed. Until the secrets are configured, the dashboard shows the last sanitized
-snapshot committed to the repository.
-
-This project builds a QQQ/GLD core strategy with dip-buy sleeves, tests it once
-on a locked out-of-sample window, and runs it against an Alpaca paper account.
+SWITCHBACK is a QQQ/GLD core strategy with dip-buy sleeves. It is tested once
+on a locked out-of-sample window and run against an Alpaca paper account.
 All rules live in `config/signals.py` and `config/account.json`; the dashboard
 layer is read-only and never changes a rule.
 

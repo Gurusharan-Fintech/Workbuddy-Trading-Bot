@@ -1,6 +1,7 @@
-# House rules
+# SWITCHBACK house rules
 
 ## My settings
+- Strategy name: SWITCHBACK.
 These are the lines to change for a different market. Every prompt reads them from here.
 - Bar size: daily. A "day" in these rules means one bar, so with hourly bars the 200-day line is the 200-bar line.
 - Data: from 2020-07-01 through 2026-10-23, from Yahoo Finance through the yfinance library, adjusted for splits and dividends. yfinance treats the end date as exclusive, so pass the day after.

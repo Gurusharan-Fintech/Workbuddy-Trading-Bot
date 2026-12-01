@@ -73,7 +73,7 @@ def navigation(current: str) -> str:
         '<aside class="rail">'
         '<a class="rail-brand" href="'
         + ("index.html" if current == "index" else "../index.html")
-        + '"><span>The Trading</span><strong>Desk</strong></a>'
+        + '"><strong>SWITCHBACK</strong></a>'
         '<nav class="rail-nav" aria-label="Dashboard sections">'
         + "".join(links)
         + "</nav>"
