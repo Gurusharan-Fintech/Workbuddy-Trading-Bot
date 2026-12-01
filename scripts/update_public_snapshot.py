@@ -235,9 +235,28 @@ def build_payload() -> dict:
         return empty_payload("snapshot error", f"{type(exc).__name__}: {str(exc)[:240]}")
 
 
+def load_last_good() -> dict | None:
+    if not OUTPUT.exists():
+        return None
+    try:
+        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        return data if data.get("ok") else None
+    except (OSError, ValueError):
+        return None
+
+
 def main() -> None:
     payload = build_payload()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+
+    if not payload.get("ok"):
+        last_good = load_last_good()
+        if last_good is not None:
+            detail = (payload.get("error") or {}).get("message", "snapshot unavailable")
+            print(f"kept last good snapshot; {detail}")
+            return
+        print("no valid snapshot available; writing empty payload")
+
     OUTPUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {OUTPUT}; ok={payload['ok']}")
 
