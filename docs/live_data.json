@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "generated_at": "2026-12-01T18:25:53.764338+00:00",
+  "generated_at": "2026-12-01T18:27:01.961516+00:00",
   "market_open": true,
   "starting_balance": 100000.0,
   "account": {
-    "equity": 97506.84,
+    "equity": 97565.84,
     "cash": 226.9,
-    "buying_power": 97733.74
+    "buying_power": 97792.74
   },
   "summary": {
     "realized_pnl": -68.88,
-    "unrealized_pnl": -2424.16,
-    "pnl_vs_start": -2493.16,
-    "daily_change": -727.91,
+    "unrealized_pnl": -2371.8,
+    "pnl_vs_start": -2434.16,
+    "daily_change": -668.91,
     "daily_baseline_date": "2026-11-30",
     "daily_baseline_equity": 98234.75
   },
@@ -22,9 +22,9 @@
       "qty": 295,
       "avg_entry_price": 337.98,
       "bid": 325.0,
-      "last": 329.7625,
-      "price": 329.7625,
-      "unrealized_pnl": -2424.16
+      "last": 329.94,
+      "price": 329.94,
+      "unrealized_pnl": -2371.8
     }
   ],
   "open_orders": [],
@@ -125,7 +125,7 @@
     },
     {
       "date": "2026-12-01",
-      "value": 97506.84
+      "value": 97565.84
     }
   ],
   "tracked_positions": [
@@ -135,7 +135,7 @@
     }
   ],
   "bot": {
-    "ny_time": "2026-12-01T13:25:56.625370-05:00",
+    "ny_time": "2026-12-01T13:27:04.883327-05:00",
     "trading_gate": "closed",
     "market_open": true,
     "paper_account": true,
