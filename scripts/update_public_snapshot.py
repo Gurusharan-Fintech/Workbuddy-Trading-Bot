@@ -14,6 +14,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from alpaca.trading.client import TradingClient
 from alpaca.trading.enums import QueryOrderStatus
@@ -144,6 +145,25 @@ def portfolio_history(client: TradingClient, equity: float) -> list[dict]:
     return rows
 
 
+def previous_session_close(client: TradingClient) -> tuple[str | None, float | None]:
+    """Read the latest completed New York session close from 15-minute history."""
+    try:
+        history = client.get_portfolio_history(
+            GetPortfolioHistoryRequest(period="5D", timeframe="15Min")
+        )
+        today = datetime.now(ZoneInfo("America/New_York")).date()
+        completed = []
+        for timestamp, equity in zip(history.timestamp, history.equity):
+            stamp = datetime.fromtimestamp(float(timestamp), timezone.utc).astimezone(
+                ZoneInfo("America/New_York")
+            )
+            if stamp.date() < today:
+                completed.append((stamp.date().isoformat(), float(equity)))
+        return completed[-1] if completed else (None, None)
+    except Exception:
+        return None, None
+
+
 def build_payload() -> dict:
     api_key = os.environ.get("ALPACA_API_KEY", "").strip()
     secret_key = os.environ.get("ALPACA_SECRET_KEY", "").strip()
@@ -200,9 +220,11 @@ def build_payload() -> dict:
         ]
         realized_total = round(sum(realized_by_order.values()), 2)
         history = portfolio_history(client, equity)
-        daily_change = 0.0
-        if len(history) >= 2:
-            daily_change = round(history[-1]["value"] - history[-2]["value"], 2)
+        baseline_date, baseline_equity = previous_session_close(client)
+        daily_change = (
+            round(equity - float(baseline_equity), 2)
+            if baseline_equity is not None else 0.0
+        )
 
         return {
             "ok": True,
@@ -219,6 +241,11 @@ def build_payload() -> dict:
                 "unrealized_pnl": round(unrealized_total, 2),
                 "pnl_vs_start": round(equity - STARTING_BALANCE, 2),
                 "daily_change": daily_change,
+                "daily_baseline_date": baseline_date,
+                "daily_baseline_equity": (
+                    round(float(baseline_equity), 2)
+                    if baseline_equity is not None else None
+                ),
             },
             "positions": positions,
             "open_orders": open_orders,
