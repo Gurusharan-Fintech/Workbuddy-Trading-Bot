@@ -261,14 +261,28 @@ def previous_session_close(client: Any) -> tuple[str | None, float | None]:
 
 
 def bot_status_payload(open_order_count: int) -> dict:
-    """Current bot gate and control state for the Live Bot page."""
+    """Current bot gate, control state and sleeve lifecycle for the Live Bot page."""
     now = datetime.now(ZoneInfo("America/New_York"))
     state = load_json(ROOT / "config" / "state.json")
     queued = load_json(ROOT / "results" / "live_next_orders.json")
+    lifecycle = load_json(ROOT / "results" / "lifecycle_rotation_dry.json")
+    env = dotenv_values(ROOT / ".env")
+    start_hour, end_hour = load_json(ROOT / "config" / "live.json")["real_run_hours_et"]
+    paper = bool(env.get("ALPACA_PAPER", ""))
+    gate_open = paper and start_hour <= now.hour < end_hour
+    sleeves = []
+    for ticker, item in sorted(lifecycle.get("statuses", {}).items()):
+        sleeves.append({
+            "ticker": ticker,
+            "status": str(item.get("status", "watch")),
+            "drawdown": round(float(item.get("drawdown", 0) or 0), 4),
+            "kill_line": round(float(item.get("kill_line", 0) or 0), 4),
+        })
     return {
         "ny_time": now.isoformat(),
-        "trading_gate": "open" if market_open_now() else "closed",
-        "paper_account": True,
+        "trading_gate": "open" if gate_open else "closed",
+        "market_open": market_open_now(),
+        "paper_account": paper,
         "last_evening_run": str(state.get("last_evening_run_date", "none")),
         "last_morning_run": str(state.get("last_morning_run_date", "none")),
         "broker_open_orders": open_order_count,
@@ -276,6 +290,7 @@ def bot_status_payload(open_order_count: int) -> dict:
         "pause_file": (ROOT / "config" / "pause.flag").exists(),
         "sell_everything": (ROOT / "config" / "sell_everything.flag").exists(),
         "borrowing_stop": bool(state.get("borrowing_stop_active", False)),
+        "sleeves": sleeves,
     }
 
 

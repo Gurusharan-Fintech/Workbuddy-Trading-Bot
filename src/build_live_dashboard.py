@@ -190,7 +190,7 @@ def main() -> None:
 
 <section class="section reveal" id="sleeve-lifecycle">
   <div class="section-title"><h2>Sleeve lifecycle</h2></div>
-  <div class="panel"><table class="sortable">
+  <div class="panel"><table class="sortable" data-live-sleeves>
   <thead><tr><th>Sleeve</th><th>Status</th><th class="num">Drawdown</th><th class="num">Kill line</th></tr></thead>
   <tbody>{life_rows}</tbody></table></div>
   <div class="glass rotation-panel">

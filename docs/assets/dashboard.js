@@ -4,7 +4,7 @@
   'use strict';
   document.documentElement.classList.add('js');
 
-  var API = 'https://raw.githubusercontent.com/Gurusharan-Fintech/Workbuddy-Trading-Bot/main/docs/live_data.json?v=20261201e';
+  var API = 'https://raw.githubusercontent.com/Gurusharan-Fintech/Workbuddy-Trading-Bot/main/docs/live_data.json?v=20261201f';
   var HOLIDAYS = new Set([
     '2026-01-01','2026-01-19','2026-02-16','2026-04-03','2026-05-25',
     '2026-06-19','2026-07-03','2026-09-07','2026-11-26','2026-12-25',
@@ -427,6 +427,26 @@
     });
   }
 
+  function renderSleeves(payload) {
+    var table = document.querySelector('[data-live-sleeves]'); if (!table) return;
+    var body = table.querySelector('tbody'); if (!body) return;
+    var bot = payload.bot || {};
+    var rows = bot.sleeves || [];
+    if (!rows.length) return;
+    body.innerHTML = '';
+    rows.forEach(function (item) {
+      var tr = document.createElement('tr');
+      var pct = function (value) { return (Number(value || 0) * 100).toFixed(2) + '%'; };
+      [item.ticker, item.status, pct(item.drawdown), pct(item.kill_line)].forEach(function (value, index) {
+        var td = document.createElement('td'); td.textContent = value;
+        if (index === 0) td.className = 'ticker';
+        if (index === 2 || index === 3) td.className = 'num';
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+
   function renderOpenOrders(payload) {
     var table = document.querySelector('[data-live-open-orders]'); if (!table) return;
     var body = table.querySelector('tbody'); if (!body) return;
@@ -571,7 +591,7 @@
       setLiveText('sell-everything', bot.sell_everything ? 'active' : 'clear');
       setLiveText('borrowing-stop', bot.borrowing_stop ? 'active' : 'clear');
     }
-    renderPositions(payload); renderOpenOrders(payload); renderMeters(payload); renderPortfolio(payload);
+    renderPositions(payload); renderOpenOrders(payload); renderSleeves(payload); renderMeters(payload); renderPortfolio(payload);
     var status = document.getElementById('live-status'); if (!status) return;
     status.textContent = state; status.className = 'live-status ' + state.toLowerCase();
   }
