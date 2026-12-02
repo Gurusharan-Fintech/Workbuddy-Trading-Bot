@@ -111,6 +111,10 @@ For the public read-only dashboard, a GitHub Action refreshes
 `docs/live_data.json` from the Alpaca paper account every five minutes. The
 browser never receives broker credentials and cannot place or cancel orders.
 
+The 30-minute live bot tick also runs in GitHub Actions. It checks New York
+time and only runs the evening or morning routine when the configured window
+is open. This replaces the local terminal task.
+
 ## Weekly human routine
 
 1. Open `dashboard/index.html` and check the account figures.
