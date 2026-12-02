@@ -1,30 +1,30 @@
 {
   "ok": true,
-  "generated_at": "2026-12-01T19:11:38.194650+00:00",
+  "generated_at": "2026-12-02T15:38:26.331668+00:00",
   "market_open": false,
   "starting_balance": 100000.0,
   "account": {
-    "equity": 97756.85,
-    "cash": 226.9,
-    "buying_power": 97983.75
+    "equity": 98673.09,
+    "cash": 5572.18,
+    "buying_power": 104245.27
   },
   "summary": {
-    "realized_pnl": -68.88,
-    "unrealized_pnl": -2174.15,
-    "pnl_vs_start": -2243.15,
-    "daily_change": -477.9,
-    "daily_baseline_date": "2026-11-30",
-    "daily_baseline_equity": 98234.75
+    "realized_pnl": -131.28,
+    "unrealized_pnl": -1195.52,
+    "pnl_vs_start": -1326.91,
+    "daily_change": 907.39,
+    "daily_baseline_date": "2026-12-01",
+    "daily_baseline_equity": 97765.7
   },
   "positions": [
     {
       "symbol": "GLD",
-      "qty": 295,
+      "qty": 279,
       "avg_entry_price": 337.98,
-      "bid": 330.61,
-      "last": 330.61,
-      "price": 330.61,
-      "unrealized_pnl": -2174.15
+      "bid": 333.695,
+      "last": 333.695,
+      "price": 333.695,
+      "unrealized_pnl": -1195.52
     }
   ],
   "open_orders": [],
@@ -88,12 +88,28 @@
       "source": "alpaca_fill",
       "status": "filled",
       "realized_pnl": -68.88
+    },
+    {
+      "id": "5f5f39e1-c498-45df-bce6-6e1aa618abc7",
+      "client_order_id": "lv-646d81f9d523607ce4c32eea",
+      "date": "2026-12-02",
+      "ticker": "GLD",
+      "side": "sell",
+      "shares": 16,
+      "price": 334.08,
+      "source": "alpaca_fill",
+      "status": "filled",
+      "realized_pnl": -62.4
     }
   ],
   "daily_pnl": [
     {
       "date": "2026-11-27",
       "pnl": -68.88
+    },
+    {
+      "date": "2026-12-02",
+      "pnl": -62.4
     }
   ],
   "portfolio_history": [
@@ -127,13 +143,17 @@
     },
     {
       "date": "2026-12-01",
-      "value": 97756.85
+      "value": 98211.15
+    },
+    {
+      "date": "2026-12-02",
+      "value": 98673.09
     }
   ],
   "tracked_positions": [
     {
       "ticker": "GLD",
-      "qty": 295
+      "qty": 279
     }
   ],
   "warnings": [],
