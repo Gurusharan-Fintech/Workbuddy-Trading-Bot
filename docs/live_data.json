@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated_at": "2026-12-12T01:24:44.178042+00:00",
+  "generated_at": "2026-12-12T15:53:27.436537+00:00",
   "market_open": false,
   "starting_balance": 100000.0,
   "account": {
@@ -12,9 +12,9 @@
     "realized_pnl": -131.28,
     "unrealized_pnl": 783.99,
     "pnl_vs_start": 652.46,
-    "daily_change": 728.19,
-    "daily_baseline_date": "2026-12-10",
-    "daily_baseline_equity": 99924.27
+    "daily_change": 10.91,
+    "daily_baseline_date": "2026-12-11",
+    "daily_baseline_equity": 100641.55
   },
   "positions": [
     {
@@ -175,6 +175,10 @@
     },
     {
       "date": "2026-12-11",
+      "value": 99913.11
+    },
+    {
+      "date": "2026-12-12",
       "value": 100652.46
     }
   ],
